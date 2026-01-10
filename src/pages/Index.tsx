@@ -1,9 +1,11 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Portfolio from "@/components/Portfolio";
 import About from "@/components/About";
-import ServicesList from "@/components/ServicesList";
+import Services from "@/components/Services";
+import DevelopmentServices from "@/components/DevelopmentServices";
+import MarketingServices from "@/components/MarketingServices";
+import Differentials from "@/components/Differentials";
+import Portfolio from "@/components/Portfolio";
 import Authority from "@/components/Authority";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -14,10 +16,12 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-        <Services />
-        <Portfolio />
         <About />
-        <ServicesList />
+        <Services />
+        <DevelopmentServices />
+        <MarketingServices />
+        <Differentials />
+        <Portfolio />
         <Authority />
         <Contact />
       </main>

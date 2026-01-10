@@ -3,8 +3,8 @@ import { CheckCircle2 } from "lucide-react";
 
 const highlights = [
   "Mais de 10 anos de experiência em TI",
-  "Especialista em WordPress e sistemas web",
-  "Foco em resolver problemas, não só escrever código",
+  "Especialista em suporte, sistemas e treinamentos",
+  "Foco em resolver problemas reais do negócio",
   "Comunicação clara e prazos respeitados",
 ];
 
@@ -24,7 +24,7 @@ const About = () => {
             <div className="aspect-[4/5] rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden">
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-32 h-32 rounded-full bg-accent/20 flex items-center justify-center">
-                  <span className="text-4xl font-bold text-gradient">DS</span>
+                  <span className="text-4xl font-bold text-gradient">ST</span>
                 </div>
               </div>
             </div>
@@ -41,20 +41,20 @@ const About = () => {
             transition={{ duration: 0.6 }}
           >
             <span className="text-accent font-medium text-sm uppercase tracking-wider">
-              Sobre mim
+              Sobre
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-4 mb-6">
-              Desenvolvedor focado em resultados
+              Profissional focado em resultados
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Sou Denis Stein, desenvolvedor de software e analista de sistemas com mais de uma década de experiência no mercado de tecnologia.
+                Sou Denis Stein, profissional de tecnologia com mais de uma década de experiência no mercado, atuando em suporte técnico, implantação de sistemas, treinamentos empresariais e desenvolvimento de soluções digitais.
               </p>
               <p>
-                Minha trajetória inclui implantação de sistemas, desenvolvimento web e criação de soluções que realmente funcionam no dia a dia das empresas. Não entrego apenas código — entrego resultados.
+                Minha trajetória inclui trabalho direto com empresas de diversos portes, capacitando equipes, resolvendo problemas de infraestrutura e implementando sistemas que realmente funcionam no dia a dia.
               </p>
               <p>
-                Acredito que tecnologia deve simplificar a vida, não complicar. Por isso, trabalho de perto com cada cliente para entender suas necessidades e entregar exatamente o que precisa.
+                Acredito que tecnologia deve ser uma ferramenta para simplificar processos e gerar resultados. Por isso, trabalho de perto com cada cliente para entender suas necessidades e entregar soluções práticas.
               </p>
             </div>
 
