@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Briefcase } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Hero = () => {
@@ -32,9 +32,8 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-hero-foreground leading-tight mb-6"
           >
-            Transformo problemas em{" "}
-            <span className="text-gradient">soluções digitais</span>{" "}
-            eficientes
+            Tecnologia, sistemas e treinamentos que{" "}
+            <span className="text-gradient">fazem o negócio funcionar</span>
           </motion.h1>
 
           <motion.p
@@ -43,8 +42,8 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg md:text-xl text-hero-muted mb-10 max-w-2xl"
           >
-            Desenvolvimento web, sistemas e soluções sob medida para negócios reais. 
-            Mais de 10 anos transformando ideias em resultados concretos.
+            Suporte técnico, implantação de sistemas, treinamentos empresariais e 
+            desenvolvimento de soluções digitais sob medida.
           </motion.p>
 
           <motion.div
@@ -56,17 +55,23 @@ const Hero = () => {
             <Button 
               size="lg" 
               className="bg-accent hover:bg-accent/90 text-accent-foreground gap-2 text-base px-8"
+              asChild
             >
-              <Briefcase className="w-5 h-5" />
-              Ver Portfólio
+              <a href="#servicos">
+                <Layers className="w-5 h-5" />
+                Ver Serviços
+              </a>
             </Button>
             <Button 
               size="lg" 
               variant="outline"
               className="border-white/20 text-hero-foreground hover:bg-white/10 gap-2 text-base px-8"
+              asChild
             >
-              Entrar em Contato
-              <ArrowRight className="w-5 h-5" />
+              <a href="#contato">
+                Entrar em Contato
+                <ArrowRight className="w-5 h-5" />
+              </a>
             </Button>
           </motion.div>
 
@@ -82,12 +87,12 @@ const Hero = () => {
               <div className="text-hero-muted text-sm mt-1">Anos de experiência</div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-hero-foreground">50+</div>
-              <div className="text-hero-muted text-sm mt-1">Projetos entregues</div>
+              <div className="text-3xl md:text-4xl font-bold text-hero-foreground">100+</div>
+              <div className="text-hero-muted text-sm mt-1">Empresas atendidas</div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-hero-foreground">100%</div>
-              <div className="text-hero-muted text-sm mt-1">Clientes satisfeitos</div>
+              <div className="text-3xl md:text-4xl font-bold text-hero-foreground">500+</div>
+              <div className="text-hero-muted text-sm mt-1">Treinamentos realizados</div>
             </div>
           </motion.div>
         </div>

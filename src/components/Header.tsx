@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 const navLinks = [
   { href: "#inicio", label: "Início" },
   { href: "#sobre", label: "Sobre" },
-  { href: "#portfolio", label: "Portfólio" },
   { href: "#servicos", label: "Serviços" },
+  { href: "#portfolio", label: "Portfólio" },
   { href: "#contato", label: "Contato" },
 ];
 
@@ -21,7 +21,7 @@ const Header = () => {
           {/* Logo */}
           <a href="#inicio" className="flex items-center gap-2">
             <span className="text-xl md:text-2xl font-bold text-nav-foreground">
-              Denis <span className="text-gradient">Stein</span>
+              Stein <span className="text-gradient">Technology</span>
             </span>
           </a>
 
@@ -39,9 +39,12 @@ const Header = () => {
             <Button 
               variant="default" 
               className="bg-accent hover:bg-accent/90 text-accent-foreground gap-2"
+              asChild
             >
-              <MessageCircle className="w-4 h-4" />
-              Falar no WhatsApp
+              <a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="w-4 h-4" />
+                Falar no WhatsApp
+              </a>
             </Button>
           </div>
 
@@ -79,9 +82,12 @@ const Header = () => {
               <Button 
                 variant="default" 
                 className="bg-accent hover:bg-accent/90 text-accent-foreground gap-2 w-full mt-4"
+                asChild
               >
-                <MessageCircle className="w-4 h-4" />
-                Falar no WhatsApp
+                <a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="w-4 h-4" />
+                  Falar no WhatsApp
+                </a>
               </Button>
             </nav>
           </motion.div>

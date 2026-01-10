@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 const Contact = () => {
   return (
-    <section id="contato" className="section-padding bg-secondary/50">
+    <section id="contato" className="section-padding bg-background">
       <div className="container-narrow mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left content */}
@@ -23,16 +23,19 @@ const Contact = () => {
               Vamos conversar sobre seu projeto?
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Tem uma ideia ou precisa de ajuda com tecnologia? Me conta o que
-              você precisa e vamos encontrar a melhor solução juntos.
+              Precisa de suporte técnico, treinamento para sua equipe ou desenvolvimento de soluções? 
+              Entre em contato e vamos encontrar a melhor solução juntos.
             </p>
 
             <Button 
               size="lg" 
               className="bg-green-600 hover:bg-green-700 text-white gap-3 text-base w-full sm:w-auto"
+              asChild
             >
-              <MessageCircle className="w-5 h-5" />
-              Falar no WhatsApp
+              <a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="w-5 h-5" />
+                Falar no WhatsApp
+              </a>
             </Button>
 
             <div className="mt-12 pt-8 border-t border-border">
@@ -42,7 +45,7 @@ const Contact = () => {
               <div className="space-y-2 text-foreground">
                 <p className="flex items-center gap-2">
                   <span className="text-muted-foreground">Email:</span>
-                  contato@denisstein.com.br
+                  contato@steintechnology.com.br
                 </p>
                 <p className="flex items-center gap-2">
                   <span className="text-muted-foreground">Localização:</span>
@@ -98,7 +101,7 @@ const Contact = () => {
                 </label>
                 <Textarea
                   id="message"
-                  placeholder="Conte-me sobre seu projeto ou necessidade..."
+                  placeholder="Conte-me sobre sua necessidade..."
                   rows={5}
                   className="bg-background resize-none"
                 />

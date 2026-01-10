@@ -10,10 +10,10 @@ const Footer = () => {
           {/* Logo */}
           <div>
             <span className="text-xl font-bold text-hero-foreground">
-              Denis <span className="text-gradient">Stein</span>
+              Stein <span className="text-gradient">Technology</span>
             </span>
             <p className="text-hero-muted text-sm mt-2">
-              Desenvolvedor de Software & Analista de Sistemas
+              Tecnologia, Sistemas e Treinamentos
             </p>
           </div>
 
@@ -25,11 +25,11 @@ const Footer = () => {
             <a href="#sobre" className="nav-link text-hero-muted hover:text-hero-foreground">
               Sobre
             </a>
-            <a href="#portfolio" className="nav-link text-hero-muted hover:text-hero-foreground">
-              Portfólio
-            </a>
             <a href="#servicos" className="nav-link text-hero-muted hover:text-hero-foreground">
               Serviços
+            </a>
+            <a href="#portfolio" className="nav-link text-hero-muted hover:text-hero-foreground">
+              Portfólio
             </a>
             <a href="#contato" className="nav-link text-hero-muted hover:text-hero-foreground">
               Contato
@@ -64,7 +64,7 @@ const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-white/10 text-center">
           <p className="text-hero-muted text-sm">
-            © {currentYear} Denis Stein. Todos os direitos reservados.
+            © {currentYear} Stein Technology. Todos os direitos reservados.
           </p>
         </div>
       </div>

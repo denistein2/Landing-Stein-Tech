@@ -3,42 +3,43 @@ import { ExternalLink } from "lucide-react";
 
 const projects = [
   {
-    title: "E-commerce Fashion Store",
-    description: "Loja virtual completa com integração de pagamentos e gestão de estoque.",
-    tag: "Site",
-    image: "/placeholder.svg",
+    title: "Implantação ERP Completo",
+    description: "Sistema ERP implantado e equipe treinada em módulos financeiros e fiscais.",
+    tag: "Implantação",
   },
   {
-    title: "Sistema de Gestão Financeira",
-    description: "Dashboard completo para controle de fluxo de caixa e relatórios gerenciais.",
-    tag: "Sistema",
+    title: "Treinamento Equipe Comercial",
+    description: "Capacitação de 15 colaboradores em operação de caixa e vendas.",
+    tag: "Treinamento",
   },
   {
-    title: "Automação de Atendimento",
-    description: "Chatbot integrado ao WhatsApp para atendimento automático 24/7.",
-    tag: "Automação",
+    title: "Site Institucional",
+    description: "Desenvolvimento de site profissional em WordPress com SEO otimizado.",
+    tag: "Desenvolvimento Web",
   },
   {
-    title: "Portal Imobiliário",
-    description: "Plataforma para listagem e busca de imóveis com filtros avançados.",
-    tag: "Site",
+    title: "Infraestrutura de Rede",
+    description: "Configuração completa de rede para empresa com 3 filiais.",
+    tag: "Suporte Técnico",
   },
   {
-    title: "Sistema de Agendamentos",
-    description: "Aplicação web para gestão de agendamentos e calendário de consultas.",
-    tag: "Sistema",
+    title: "Gestão de Redes Sociais",
+    description: "Criação de conteúdo e gestão de anúncios para e-commerce.",
+    tag: "Marketing",
   },
   {
-    title: "Landing Page de Alta Conversão",
-    description: "Página de vendas otimizada com taxa de conversão acima de 15%.",
-    tag: "Site",
+    title: "Sistema de Automação",
+    description: "Automação de processos de faturamento e conciliação bancária.",
+    tag: "Implantação",
   },
 ];
 
 const tagColors: Record<string, string> = {
-  Site: "bg-accent/10 text-accent",
-  Sistema: "bg-primary/10 text-primary",
-  Automação: "bg-green-500/10 text-green-600",
+  "Suporte Técnico": "bg-blue-500/10 text-blue-600",
+  "Implantação": "bg-purple-500/10 text-purple-600",
+  "Treinamento": "bg-green-500/10 text-green-600",
+  "Desenvolvimento Web": "bg-accent/10 text-accent",
+  "Marketing": "bg-pink-500/10 text-pink-600",
 };
 
 const Portfolio = () => {
@@ -59,7 +60,7 @@ const Portfolio = () => {
             Projetos que geraram resultados
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Alguns dos projetos que desenvolvi para clientes reais, focando sempre em entregar valor e resolver problemas.
+            Alguns dos projetos e serviços realizados para empresas reais, sempre focando em resolver problemas e gerar valor.
           </p>
         </motion.div>
 
@@ -82,7 +83,7 @@ const Portfolio = () => {
                 </div>
               </div>
               <div className="p-6">
-                <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${tagColors[project.tag]}`}>
+                <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${tagColors[project.tag] || 'bg-accent/10 text-accent'}`}>
                   {project.tag}
                 </span>
                 <h3 className="text-lg font-semibold text-card-foreground mt-4 mb-2 group-hover:text-accent transition-colors">
