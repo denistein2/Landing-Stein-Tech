@@ -50,7 +50,6 @@ export function ContactForm({ interest, enabled }: { interest: string; enabled: 
       form.reset()
       setMessage('Solicitação recebida. A equipe comercial poderá retornar pelo contato informado.')
       track('lead_created', result.data.interest)
-      if (result.data.interest === 'funnel-maker') track('demo_request', result.data.interest)
     } catch {
       setMessage('Não foi possível confirmar o recebimento. Tente novamente mais tarde.')
       track('lead_creation_failed', result.data.interest)
@@ -75,8 +74,8 @@ export function ContactForm({ interest, enabled }: { interest: string; enabled: 
         <label className="field">E-mail (obrigatório)<input name="email" type="email" autoComplete="email" maxLength={160} required/></label>
         <label className="field">WhatsApp<input name="whatsapp" type="tel" autoComplete="tel" maxLength={24}/></label>
         <label className="field">Segmento<input name="sector" maxLength={100}/></label>
-        <label className="field">Solução de interesse (obrigatório)<select name="interest" required defaultValue={interest}><option value="" disabled>Selecione</option>{products.map(product => <option key={product.slug} value={product.slug}>{product.name}</option>)}<option value="outra">Outra solução</option></select></label>
-        <label className="field wide">Como conheceu a Stein?<select name="source" defaultValue="site"><option value="site">Site da Stein</option><option value="indicacao">Indicação</option><option value="busca">Busca</option><option value="redes-sociais">Redes sociais</option><option value="outro">Outro</option></select></label>
+        <label className="field">Solução de interesse (obrigatório)<select name="interest" required defaultValue={interest}><option value="" disabled>Selecione</option>{products.map(product => <option key={product.slug} value={product.slug}>{product.name}</option>)}<option value="parceria">Quero ser parceiro</option><option value="outra">Outra solução</option></select></label>
+        <label className="field wide">Como conheceu a SteinTech?<select name="source" defaultValue="site"><option value="site">Site da SteinTech</option><option value="indicacao">Indicação</option><option value="busca">Busca</option><option value="redes-sociais">Redes sociais</option><option value="outro">Outro</option></select></label>
         <label className="field wide">Principal dificuldade<textarea name="difficulty" maxLength={800} placeholder="Qual desafio você quer resolver?"/></label>
       </div>
       <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>

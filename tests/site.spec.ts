@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
-const routes = ['/', '/solucoes', '/produtos', '/produtos/funnel-maker', '/produtos/erp-food-control',
-  '/produtos/service-desk', '/produtos/agent-factory', '/produtos/agent-content', '/sobre', '/contato', '/blog', '/privacidade']
+const routes = ['/', '/solucoes', '/produtos', '/produtos/erp-food-control',
+  '/produtos/service-desk', '/produtos/agent-factory', '/produtos/agent-content', '/time', '/sobre', '/contato', '/privacidade']
 
 test('all pages render with canonical, unique title and valid internal links', async ({ page, request }) => {
   const titles = new Set<string>()
@@ -22,7 +22,7 @@ test('all pages render with canonical, unique title and valid internal links', a
   for (const route of ['/robots.txt', '/sitemap.xml', '/social.png', '/icon.svg']) expect((await request.get(route)).status()).toBe(200)
 })
 
-test('mobile menu navigates and closes, hero CTA carries the selected product', async ({ page }) => {
+test('mobile menu navigates and closes, product CTA carries the selected product', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/')
   await page.locator('summary').click()
@@ -30,10 +30,72 @@ test('mobile menu navigates and closes, hero CTA carries the selected product', 
   await expect(page).toHaveURL(/\/produtos$/)
   await expect(page.locator('.mobile-menu')).not.toHaveAttribute('open', '')
   await page.goto('/')
-  await page.getByRole('link', { name: 'Agendar demonstração' }).click()
-  await expect(page.getByLabel('Solução de interesse')).toHaveValue('funnel-maker')
+  await page.getByRole('link', { name: 'Fale conosco' }).click()
+  await expect(page).toHaveURL(/#contato$/)
+  await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeDisabled()
+  await page.goto('/produtos/erp-food-control')
+  await page.getByRole('link', { name: 'Conversar sobre o projeto' }).click()
+  await expect(page.getByLabel('Solução de interesse')).toHaveValue('erp-food-control')
   await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeDisabled()
   await expect(page.getByText('Captação indisponível', { exact: false })).toBeVisible()
+})
+
+test('home links to the partner on the products page and keeps projects and team placeholders', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#parceiro')).toHaveCount(0)
+  await expect(page.locator('footer').getByText('Powered by AI')).toBeVisible()
+  await expect(page.locator('main').getByText('Powered by AI')).toHaveCount(0)
+  const card = page.locator('#parceiros').getByRole('link', { name: 'Conhecer o FunilMaker' })
+  await expect(card).toHaveAttribute('href', 'https://funilmaker.com.br/?utm_source=steintech&utm_medium=parceiro')
+  await expect(card).toHaveAttribute('target', '_blank')
+  const sizes = await page.locator('#parceiros article').evaluateAll(cards => cards.map(card => [(card as HTMLElement).offsetWidth, (card as HTMLElement).offsetHeight]))
+  expect(Math.abs(sizes[0][0] - sizes[1][0])).toBeLessThanOrEqual(1)
+  expect(sizes[0][1]).toBe(sizes[1][1])
+  await page.locator('#parceiros .become-partner').click({ position: { x: 20, y: 20 } })
+  await expect(page).toHaveURL(/\/contato\?solucao=parceria$/)
+  await expect(page.getByLabel('Solução de interesse')).toHaveValue('parceria')
+  await page.goto('/')
+  const popup = page.waitForEvent('popup')
+  await page.context().route('https://funilmaker.com.br/**', route => route.fulfill({ body: 'fixture' }))
+  await page.locator('#parceiros .partner-card').click({ position: { x: 20, y: 20 } })
+  await (await popup).close()
+  await expect(page.locator('#projetos').getByText('Em desenvolvimento', { exact: true })).toHaveCount(4)
+  await expect(page.locator('main').getByText('Nome em breve')).toHaveCount(0)
+  await page.goto('/time')
+  await expect(page.locator('main').getByText('Nome em breve')).toHaveCount(3)
+  await page.goto('/')
+  await page.locator('.hero').getByRole('link', { name: 'Conhecer o CRM FunilMaker' }).click()
+  await expect(page).toHaveURL(/\/produtos#parceiro$/)
+  await expect(page.locator('#parceiro')).toBeInViewport()
+  const shot = page.locator('#parceiro').getByRole('img', { name: /Painel do FunilMaker/ })
+  await shot.scrollIntoViewIfNeeded()
+  await expect.poll(() => shot.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1282)
+  const link = page.locator('#parceiro').getByRole('link', { name: 'Conhecer o FunilMaker' })
+  await expect(link).toHaveAttribute('href', 'https://funilmaker.com.br/?utm_source=steintech&utm_medium=parceiro')
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+})
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test('hero background video autoplays without controls, motion ' + reducedMotion, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto('/')
+    const video = page.locator('.hero video')
+    const isPaused = () => video.evaluate((element: HTMLVideoElement) => element.paused)
+    await expect.poll(isPaused).toBe(false)
+    await expect(page.locator('.hero button')).toHaveCount(0)
+  })
+}
+
+test('home hero covers the first screen and the page scrolls freely', async ({ page }) => {
+  for (const viewport of [{ width: 1860, height: 915 }, { width: 1440, height: 800 }, { width: 375, height: 812 }]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+    await page.evaluate(() => document.fonts.ready)
+    const hero = (await page.locator('.hero').boundingBox())!
+    expect(hero.y + hero.height, String(viewport.height)).toBeGreaterThanOrEqual(viewport.height - 1)
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType)).toBe('none')
+  }
 })
 
 test('preview endpoint returns a genuine unavailable status', async ({ request, baseURL }) => {
@@ -45,7 +107,7 @@ test('preview endpoint returns a genuine unavailable status', async ({ request, 
 for (const viewport of [{ width: 375, height: 812 }, { width: 768, height: 1024 }, { width: 1440, height: 1000 }]) {
   test('responsive layout at ' + viewport.width, async ({ page }) => {
     await page.setViewportSize(viewport)
-    for (const route of ['/', '/produtos/funnel-maker', '/contato']) {
+    for (const route of ['/', '/produtos', '/produtos/erp-food-control', '/time', '/sobre', '/contato']) {
       await page.goto(route)
       await page.evaluate(() => document.fonts.ready)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width)
@@ -65,14 +127,17 @@ test('enabled form validates entries, retains campaign context, and confirms onl
     submissions++
     const input = route.request().postDataJSON()
     expect(input.campaign).toEqual({ utm_source: 'ensaio' })
-    expect(input.interest).toBe('funnel-maker')
+    expect(input.interest).toBe('erp-food-control')
     await route.fulfill({
       status: submissions === 1 ? 502 : 200,
       json: { code: submissions === 1 ? 'delivery_failed' : 'received' },
     })
   })
   await page.goto(testUrl + '/?utm_source=ensaio')
-  await page.getByRole('link', { name: 'Agendar demonstração' }).click()
+  await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeEnabled()
+  await page.getByRole('link', { name: 'Explorar ERP Food Control' }).click()
+  await page.getByRole('link', { name: 'Conversar sobre o projeto' }).click()
+  await expect(page.getByLabel('Solução de interesse')).toHaveValue('erp-food-control')
   const send = page.getByRole('button', { name: 'Enviar solicitação' })
   await send.click()
   expect(submissions).toBe(0)

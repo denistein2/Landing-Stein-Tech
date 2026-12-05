@@ -9,7 +9,7 @@ import { ClickEvents } from '@/components/telemetry'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: '%s | Stein Technology' },
+  title: { default: site.name, template: '%s | SteinTech' },
   description: site.description,
   robots: process.env.SITE_INDEXABLE === 'true' ? { index: true, follow: true } : { index: false, follow: true },
 }

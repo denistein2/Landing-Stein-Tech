@@ -4,7 +4,7 @@ import { products } from './site'
 import { campaignKeys, campaignPattern, maxCampaignLength } from './campaign'
 
 const campaignValue = z.string().trim().max(maxCampaignLength).regex(campaignPattern)
-const interests = ['outra', ...products.map(product => product.slug)] as const
+const interests = ['outra', 'parceria', ...products.map(product => product.slug)] as const
 
 export const leadSchema = z.strictObject({
   name: z.string().trim().min(2).max(100),

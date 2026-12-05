@@ -7,7 +7,7 @@ import { createLeadHandler } from '../src/lib/lead-http'
 
 const sample = {
   name: ' Pessoa Teste ', company: 'Empresa Teste', email: 'TESTE@example.com',
-  whatsapp: '(51) 99999-9999', sector: '', interest: 'funnel-maker',
+  whatsapp: '(51) 99999-9999', sector: '', interest: 'erp-food-control',
   difficulty: '', source: 'site', campaign: { utm_source: 'ensaio' }, website: '',
 }
 const origin = 'https://stein.example'
@@ -20,6 +20,7 @@ test('normalizes lead fields and rejects invalid selections and campaign keys', 
   const data = leadSchema.parse(sample)
   assert.equal(data.email, 'teste@example.com')
   assert.equal(data.name, 'Pessoa Teste')
+  assert.equal(leadSchema.safeParse({ ...sample, interest: 'outra' }).success, true)
   assert.equal(leadSchema.safeParse({ ...sample, interest: 'unknown' }).success, false)
   assert.equal(leadSchema.safeParse({ ...sample, whatsapp: 'abc' }).success, false)
   assert.equal(leadSchema.safeParse({ ...sample, campaign: { private: '1' } }).success, false)
@@ -64,3 +65,35 @@ test('route never confirms a rejected or thrown delivery and bounds traffic', as
   for (let i = 0; i < 30; i++) assert.equal((await handle(request(sample))).status, 200)
   assert.equal((await handle(request(sample))).status, 429)
 })
+
+test('email delivery needs recipients, sends fictitious data to Resend and confirms only a receipt', async () => {
+  const env = {
+    LEAD_INTAKE_ENABLED: 'true', LEAD_ALLOWED_ORIGIN: origin, LEAD_IDEMPOTENCY_SECRET: 'fixture-secret'.repeat(3),
+    RESEND_API_KEY: 'test-fixture-key', LEAD_TO_EMAIL: 'time@example.com, vendas@example.com', LEAD_FROM_EMAIL: 'Site <site@example.com>',
+  }
+  assert.equal(configuredDelivery({ ...env, LEAD_TO_EMAIL: '' }), null)
+  assert.equal(configuredDelivery({ ...env, LEAD_FROM_EMAIL: '' }), null)
+  assert.equal(configuredDelivery({ ...env, LEAD_INTAKE_ENABLED: 'false' }), null)
+
+  const keys: string[] = []
+  const replies = [Response.json({ id: 'fixture' }), Response.json({ id: 'fixture' }), Response.json({ message: 'fixture' }, { status: 403 })]
+  const deliver = configuredDelivery(env, async (url, options) => {
+    assert.equal(String(url), 'https://api.resend.com/emails')
+    assert.equal(new Headers(options?.headers).get('Authorization'), 'Bearer test-fixture-key')
+    keys.push(new Headers(options?.headers).get('Idempotency-Key') || '')
+    const body = JSON.parse(String(options?.body))
+    assert.deepEqual(body.to, ['time@example.com', 'vendas@example.com'])
+    assert.equal(body.reply_to, 'teste@example.com')
+    assert.equal(body.subject.includes('\n'), false)
+    assert.match(body.text, /Interesse: ERP Food Control/)
+    return replies.shift()!
+  })
+  const handle = createLeadHandler(deliver)
+  const forged = { ...sample, company: 'Empresa\nTeste' }
+  assert.equal((await handle(request(forged))).status, 200)
+  assert.equal((await handle(request({ ...forged, difficulty: 'Outra mensagem' }))).status, 200)
+  assert.equal((await handle(request(forged))).status, 502)
+  assert.equal(keys[0], keys[2])
+  assert.notEqual(keys[0], keys[1])
+})
+

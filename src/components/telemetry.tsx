@@ -13,7 +13,7 @@ export function currentCampaign() {
 
 export type EventName =
   | 'page_view' | 'product_view' | 'cta_click' | 'form_start' | 'form_submit'
-  | 'lead_created' | 'lead_creation_failed' | 'whatsapp_click' | 'demo_request'
+  | 'lead_created' | 'lead_creation_failed' | 'whatsapp_click'
 
 export function track(name: EventName, context?: string) {
   window.dispatchEvent(new CustomEvent('stein:analytics', { detail: { name, context } }))

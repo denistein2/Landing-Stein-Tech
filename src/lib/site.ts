@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Stein Technology',
+  name: 'SteinTech',
   description: 'Engenharia de software, automação e sistemas inteligentes para empresas que querem vender mais e operar com eficiência.',
   url: process.env.SITE_URL || 'https://steintechnology.com.br',
   whatsapp: process.env.COMMERCIAL_WHATSAPP?.match(/^\d{10,15}$/)?.[0],
@@ -7,20 +7,9 @@ export const site = {
 
 export const products = [
   {
-    slug: 'funnel-maker', name: 'Funnel Maker', category: 'Inteligência comercial',
-    status: 'Disponibilidade em validação', icon: 'funnel', color: 'blue', cta: 'Solicitar demonstração',
-    summary: 'Organize a captação e o acompanhamento de oportunidades em um fluxo comercial.',
-    intro: 'Uma proposta para reunir captação de leads, organização de oportunidades e acompanhamento de vendas. Na conversa de diagnóstico, avaliamos seu processo e o escopo disponível para demonstração.',
-    points: [
-      ['Captação', 'Mapear pontos de entrada e os dados necessários para qualificação.'],
-      ['Acompanhamento', 'Definir responsáveis, etapas e próximo contato para cada oportunidade.'],
-      ['Roadmap em avaliação', 'Pesquisa de NPS e inteligência sobre comportamento do consumidor.'],
-    ],
-  },
-  {
-    slug: 'erp-food-control', name: 'ERP Food Control', category: 'Gestão para alimentação',
-    status: 'Em desenvolvimento', icon: 'food', color: 'green', cta: 'Conhecer a solução',
-    summary: 'ERP operacional e PDV mobile-first para negócios de alimentação.',
+    slug: 'erp-food-control', name: 'ERP Food Control', category: 'Gestão para Alimentação',
+    status: 'Em desenvolvimento', icon: 'food', color: 'green',
+    summary: 'Projeto de ERP e ponto de venda para negócios de alimentação.',
     intro: 'Um ERP para rotinas de food service. O fluxo mínimo de venda e estorno no PDV tem evidência em teste controlado. A adoção dos demais módulos depende de validação de cada operação.',
     points: [
       ['Vendas', 'Fluxo controlado de venda simples por Pix, histórico e estorno.'],
@@ -29,10 +18,10 @@ export const products = [
     ],
   },
   {
-    slug: 'service-desk', name: 'Stein Service Desk', category: 'Atendimento e suporte',
-    status: 'MVP de laboratório', icon: 'support', color: 'violet', cta: 'Conhecer o projeto',
-    summary: 'Estruture chamados, triagem e registros de atendimento em um fluxo de suporte.',
-    intro: 'O MVP permite acompanhar um chamado da triagem ao registro de atendimento e à revisão do encerramento em um cenário de laboratório.',
+    slug: 'service-desk', name: 'SteinTech Service Desk', category: 'Atendimento e Suporte',
+    status: 'Em desenvolvimento', icon: 'support', color: 'violet',
+    summary: 'Projeto para organizar chamados, triagem e registros de atendimento.',
+    intro: 'O projeto ensaia, em cenário de laboratório, o caminho de um chamado da triagem ao registro de atendimento e à revisão do encerramento.',
     points: [
       ['Triagem', 'Organização de chamados com apoio do fluxo IRO.'],
       ['Registro', 'Sessão simulada com AutoLog para documentar o atendimento.'],
@@ -40,15 +29,15 @@ export const products = [
     ],
   },
   {
-    slug: 'agent-factory', name: 'Stein Agent Factory', category: 'Agentes de IA',
-    status: 'Projeto em desenvolvimento', icon: 'factory', color: 'violet', cta: 'Conhecer o projeto',
-    summary: 'Ecossistema de engenharia para especificar e orquestrar agentes de inteligência artificial.',
+    slug: 'agent-factory', name: 'SteinTech Agent Factory', category: 'Agentes de IA',
+    status: 'Em desenvolvimento', icon: 'factory', color: 'violet',
+    summary: 'Projeto de engenharia para especificar e orquestrar agentes de inteligência artificial.',
     intro: 'O projeto reúne especificações, ferramentas e governança para execução rastreável de missões por agentes. A referência disponível exercita um circuito sintético.',
     points: [['Engenharia de agentes', 'Especificação, execução, verificação e handoff com trilha de evidência.']],
   },
   {
-    slug: 'agent-content', name: 'Agent Content', category: 'Inteligência editorial',
-    status: 'Projeto experimental', icon: 'content', color: 'green', cta: 'Conhecer o projeto',
+    slug: 'agent-content', name: 'Agent Content', category: 'Inteligência Editorial',
+    status: 'Em desenvolvimento', icon: 'content', color: 'green',
     summary: 'Pesquisa de fluxos de inteligência editorial, conteúdo e automação de marketing.',
     intro: 'O projeto reúne propostas editoriais e skills para pesquisa e produção. A oferta comercial segue em avaliação.',
     points: [['Pesquisa editorial', 'Exploração de fluxos de pauta, pesquisa e produção assistida.']],
@@ -59,15 +48,18 @@ export type Product = typeof products[number]
 export const nav = [
   { href: '/solucoes', label: 'Soluções' },
   { href: '/produtos', label: 'Produtos' },
+  { href: '/time', label: 'Time' },
   { href: '/sobre', label: 'Sobre' },
-  { href: '/blog', label: 'Blog' },
 ]
 export const contactHref = (slug?: string) => '/contato' + (slug ? '?solucao=' + slug : '')
-export const problems = [
-  ['Oportunidades esquecidas', 'Organize os contatos, etapas e retornos para saber qual é a próxima ação.'],
-  ['Trabalho manual repetitivo', 'Automatize tarefas com regras claras, como repassar dados e avisar responsáveis.'],
-  ['Dados espalhados', 'Conecte sistemas e reduza o retrabalho de manter informações em vários lugares.'],
-  ['Pouca visibilidade da operação', 'Defina quais indicadores acompanhar para antecipar gargalos e decidir prioridades.'],
-  ['Vendas difíceis de acompanhar', 'Dê à equipe uma visão dos clientes, do histórico e das oportunidades em aberto.'],
+export const partner = {
+  name: 'FunilMaker',
+  url: 'https://funilmaker.com.br/?utm_source=steintech&utm_medium=parceiro',
+}
+export const steps = [
+  ['Diagnóstico', 'Ouvimos a equipe e mapeamos onde o processo trava.'],
+  ['Escopo', 'Combinamos o que será feito, em que ordem e como avaliar.'],
+  ['Implantação', 'Avançamos em etapas, com validação de quem usa no dia a dia.'],
+  ['Acompanhamento', 'Revisamos os resultados e ajustamos o que for preciso.'],
 ]
-export const steps = ['Diagnóstico', 'Identificação de oportunidades', 'Demonstração da solução', 'Implantação, quando aplicável', 'Acompanhamento dos resultados']
+export const team = ['Dev', 'Product Owner', 'Manager & Marketing']
