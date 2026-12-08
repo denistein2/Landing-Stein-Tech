@@ -77,6 +77,6 @@ export const steps = [
 ]
 export const team: { role: string, name?: string, photo?: string, linkedin?: string, bio: string, skills: string[] }[] = [
   { role: 'CTO', name: 'Antonio Stein', photo: '/team/antonio-stein.webp', linkedin: 'https://www.linkedin.com/in/antonio-stein/', bio: 'Mais de 8 anos em TI, com foco em desenvolvimento de produto: da arquitetura e integrações à entrega de sistemas que rodam no dia a dia das empresas.', skills: ['Arquitetura de software', 'Integrações e APIs', 'Automação com IA'] },
-  { role: 'Product Owner', bio: 'Vai traduzir a necessidade do cliente em escopo, prioridades e entregas.', skills: ['Descoberta', 'Backlog', 'Validação'] },
   { role: 'CEO', name: 'Denis Stein', photo: '/team/denis-stein.webp', linkedin: 'https://www.linkedin.com/in/denis-stein-609100120/', bio: 'Responsável pela gestão e pelo marketing da SteinTech: conduz a estratégia comercial, o posicionamento da marca e o relacionamento com os clientes.', skills: ['Gestão', 'Marketing', 'Relacionamento comercial'] },
+  { role: 'Product Owner', bio: 'Vai traduzir a necessidade do cliente em escopo, prioridades e entregas.', skills: ['Descoberta', 'Backlog', 'Validação'] },
 ]
