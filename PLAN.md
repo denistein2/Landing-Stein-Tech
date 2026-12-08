@@ -14,7 +14,7 @@ Melhorar o visual, atrelar a Stein Technology aos projetos internos e evidenciar
 - FunilMaker é **parceiro**, não produto da Stein. Sai o produto `funnel-maker` (catálogo, rota, formulário, testes).
 - Descrição: "CRM de vendas com WhatsApp oficial". Sem preços. Botão leva ao site deles com `utm_source=steintech&utm_medium=parceiro`.
 - Símbolo (`public/media/funilmaker-simbolo.webp`, do site do parceiro) e print do painel de demonstração (`public/media/funilmaker-painel.png`, enviado pelo usuário) em uso no card e em `/produtos`. Confirmar autorização do parceiro antes de publicar.
-- Projetos internos (ERP Food Control, Service Desk, Agent Factory, Agent Content): todos "Em desenvolvimento".
+- Projetos internos (ERP Food Control, Service Desk, Agent Factory, Agent Content): todos "Sob demanda": base pronta, personalizada conforme o cliente; sem citar testes, laboratório ou simulação.
 - Selo "Powered by AI" apenas no rodapé, discreto. Sem nomes de stack.
 - Time: placeholders Dev, Product Owner, Manager & Marketing, sem nomes inventados.
 - Home: topo, parceiros (card clicável do FunilMaker, carro-chefe por ora, e card "Seja um parceiro" para `/contato?solucao=parceria`), projetos, como trabalhamos, contato (WhatsApp e formulário).
@@ -37,3 +37,4 @@ Próximos passos: revisar textos, preencher pendências, atualizar docs antigos 
 
 ## Pendências do usuário
 Autorização de logo/capturas do parceiro, número de WhatsApp, nomes e fotos do time, logo da Stein.
+- Ideia futura: carrossel em "Nossos projetos" quando houver mais produtos.

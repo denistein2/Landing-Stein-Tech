@@ -1,8 +1,8 @@
-import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
 import { BecomePartnerCard, ButtonLink, Eyebrow, PartnerCard, ProductCard, WhatsAppLink } from '@/components/ui'
 import { ContactForm } from '@/components/contact-form'
 import { HeroVideo } from '@/components/hero-video'
+import { EstocagemDoodle, EsteiraDoodle } from '@/components/doodles'
+import { SkillsSection } from '@/components/skills-section'
 import { PageEvents } from '@/components/telemetry'
 import { configuredDelivery } from '@/lib/lead-delivery'
 import { products, site, steps } from '@/lib/site'
@@ -32,11 +32,12 @@ export default function Home() {
       <div className="partner-grid"><PartnerCard/><BecomePartnerCard/></div>
     </div></section>
     <section className="section section-alt section-glow glow-right" id="projetos"><div className="shell">
-      <div className="section-head"><div><Eyebrow>Feito na SteinTech</Eyebrow><h2>Nossos projetos</h2></div><div className="section-note"><p>Iniciativas em construção. Escopo e disponibilidade são avaliados caso a caso.</p><Link className="card-link" href="/produtos">Ver todos os projetos <ArrowUpRight size={17}/></Link></div></div>
+      <div className="section-head"><div><Eyebrow>Feito na SteinTech</Eyebrow><h2>Nossos projetos</h2></div><EstocagemDoodle/></div>
       <div className="product-grid">{products.map(product => <ProductCard product={product} key={product.slug}/>)}</div>
     </div></section>
+    <SkillsSection variant="compact"/>
     <section className="section section-line"><div className="shell process">
-      <div><Eyebrow>Como Trabalhamos</Eyebrow><h2>Do diagnóstico ao acompanhamento.</h2></div>
+      <div><Eyebrow>Como Trabalhamos</Eyebrow><h2>Do diagnóstico ao acompanhamento.</h2><EsteiraDoodle/></div>
       <ol className="steps">{steps.map(([title, text], index) => <li key={title}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
     </div></section>
     <section className="section section-line section-glow glow-right" id="contato"><div className="shell contact-grid home-contact">

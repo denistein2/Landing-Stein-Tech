@@ -1,4 +1,5 @@
 import { Conversion, Intro } from '@/components/ui'
+import { DashboardDoodle } from '@/components/doodles'
 import { PageEvents } from '@/components/telemetry'
 import { metadata as createMetadata } from '@/lib/seo'
 
@@ -12,6 +13,7 @@ export default function Page() {
       <article className="info-card"><h2>Propósito</h2><p>Reduzir o trabalho manual, organizar informações e ajudar empresas a acompanhar sua operação.</p></article>
       <article className="info-card"><h2>Visão</h2><p>Integrar software, automação e IA às rotinas de negócio com escopo claro, controles de acesso e acompanhamento da implantação.</p></article>
     </div></section>
+    <section className="shell inner-content"><DashboardDoodle/></section>
     <Conversion/>
   </>
 }

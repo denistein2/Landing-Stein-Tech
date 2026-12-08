@@ -73,10 +73,13 @@ export function BecomePartnerCard() {
 }
 
 export function TeamGrid() {
-  return <ul className="team-grid">{team.map(role => <li className="team-card" key={role}>
-    <span className="avatar" aria-hidden="true"><UserRound size={30}/></span>
-    <h3>{role}</h3>
-    <p>Nome em breve</p>
+  return <ul className="team-grid">{team.map(({ role, name, photo, linkedin, bio, skills }) => <li className="team-card" key={role}>
+    {photo ? <Image className="avatar" src={photo} alt={'Foto de ' + name} width={120} height={120}/> : <span className="avatar" aria-hidden="true"><UserRound size={30}/></span>}
+    <h3>{name ?? role}</h3>
+    <p className="team-role">{name ? role : 'Nome em breve'}</p>
+    <p className="team-bio">{bio}</p>
+    <ul className="team-skills" aria-label="Competências">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+    {linkedin && <a className="card-link" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={16}/></a>}
   </li>)}</ul>
 }
 
