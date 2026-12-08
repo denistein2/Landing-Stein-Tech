@@ -18,9 +18,9 @@ const partnerHighlights = [
 export default function Page() {
   return <><PageEvents path="/produtos"/><Intro label="Ecossistema SteinTech" title="Produtos." text={description}/>
     <SkillsSection/>
+    <div className="shell section-head partner-head"><div><Eyebrow>Quem caminha com a SteinTech</Eyebrow><h2>Nossos parceiros</h2></div></div>
     <section className="shell partner" id="parceiro" aria-labelledby="parceiro-titulo">
       <div>
-        <p className="partner-label">Parceiro</p>
         <h2 id="parceiro-titulo" className="partner-title"><PartnerSymbol/>{partner.name}</h2>
         <p className="partner-lead">CRM de vendas com WhatsApp oficial</p>
         <p>Uma opção para quem vende conversando e precisa acompanhar cada negociação sem depender da memória de ninguém.</p>

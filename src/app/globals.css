@@ -8,6 +8,7 @@
   --text: #e8ecea;
   --accent: #3dff8f;
   --button: #e8ecea;
+  --grid: #ffffff03;
   --display: "Manrope Variable", system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace;
   --heading: #ffffff;
@@ -21,7 +22,11 @@ html {
 }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
   color: var(--text);
   font: 400 16px/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
@@ -290,11 +295,19 @@ h3 {
   padding-block: 86px;
 }
 .section-alt {
-  background: #0f1312;
+  background:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+    #0f1312;
+  background-size: 64px 64px, 64px 64px, auto;
   border-block: 1px solid var(--line);
 }
 .section-raised {
-  background: var(--raised);
+  background:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+    var(--raised);
+  background-size: 64px 64px, 64px 64px, auto;
   border-block: 1px solid var(--line);
 }
 .section-glow {
@@ -1043,6 +1056,7 @@ button:disabled {
   height: auto;
   margin: 32px auto 0;
   overflow: visible;
+  color: var(--muted);
 }
 .process .doodle {
   margin-top: 0;
@@ -1161,7 +1175,10 @@ button:disabled {
   border-top: 1px solid var(--line);
   background:
     radial-gradient(circle at 15% 0%, #3dff8f12, transparent 38%),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
     var(--bg);
+  background-size: auto, 64px 64px, 64px 64px, auto;
 }
 .skills-inner {
   display: grid;
@@ -1212,7 +1229,7 @@ button:disabled {
 .skill-doodle {
   width: 100%;
   height: auto;
-  color: var(--accent);
+  color: #9aa39f;
   overflow: visible;
 }
 .skill-card h3 {
