@@ -3,6 +3,7 @@ import { ContactForm } from '@/components/contact-form'
 import { HeroVideo } from '@/components/hero-video'
 import { EstocagemDoodle, EsteiraDoodle } from '@/components/doodles'
 import { SkillsSection } from '@/components/skills-section'
+import { ClientCases } from '@/components/client-cases'
 import { PageEvents } from '@/components/telemetry'
 import { configuredDelivery } from '@/lib/lead-delivery'
 import { products, site, steps } from '@/lib/site'
@@ -35,6 +36,7 @@ export default function Home() {
       <div className="section-head"><div><Eyebrow>Feito na SteinTech</Eyebrow><h2>Nossos projetos</h2></div><EstocagemDoodle/></div>
       <div className="product-grid">{products.map(product => <ProductCard product={product} key={product.slug}/>)}</div>
     </div></section>
+    <ClientCases/>
     <SkillsSection variant="compact"/>
     <section className="section section-line"><div className="shell process">
       <div><Eyebrow>Como Trabalhamos</Eyebrow><h2>Do diagnóstico ao acompanhamento.</h2><EsteiraDoodle/></div>
