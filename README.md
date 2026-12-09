@@ -1,73 +1,86 @@
-# Welcome to your Lovable project
+# Stein Technology
 
-## Project info
+Site institucional e comercial da SteinTech, em português brasileiro. Next.js 16 (App Router), React 19, TypeScript e CSS com tokens.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## O que tem no site
 
-## How can I edit this code?
+- **Home** com hero em vídeo, parceiros, projetos, seção Skills + MWP, como trabalhamos e contato.
+- **Soluções** — vendas, operação, automação, integrações, indicadores e IA.
+- **Produtos** — catálogo (ERP Food Control, Stein Service Desk, Stein Agent Factory, Agent Content) e bloco do parceiro FunilMaker.
+- **Sobre**, **Time** e **Contato**.
+- **Doodles SVG animados** — estoque, esteira, painel, fluxo e cadeia — e os cinco robôs de skills (Análise, Construção, Engenharia, Operação, Orquestração).
+- **Formulário de contato** com envio por e-mail via Resend, desativado por padrão.
+- **SEO por rota**, sitemap, robots, Open Graph, 404 e telemetria local de eventos.
 
-There are several ways of editing your application.
+## Stack
 
-**Use Lovable**
+- Next.js 16.5 com App Router, React 19.3 e TypeScript 6.
+- CSS com tokens, Lucide e fontes locais (Inter, Manrope, JetBrains Mono).
+- Playwright para E2E e Lighthouse para qualidade.
+- Runtime Node.js 24.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Desenvolvimento
 
-Changes made via Lovable will be committed automatically to this repo.
+Requisitos: Node.js 24 e npm.
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```powershell
+npm ci
+Copy-Item .env.example .env.local
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Abra <http://localhost:3000>. O formulário fica desativado por padrão; para captação real, configure as variáveis de ambiente e a aprovação de privacidade.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Scripts
 
-**Use GitHub Codespaces**
+| Comando | Uso |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` / `npm start` | Build e execução em produção |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript sem emitir |
+| `npm test` | Testes unitários e de integração |
+| `npm run test:e2e` | Playwright (com o build rodando na porta 3000) |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Para o Playwright, instale o Chromium com `npx playwright install chromium` ou aponte para um Chromium do sistema com `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. Defina `QA_SCREENSHOTS=docs/evidence/screenshots` para registrar as capturas.
 
-## What technologies are used for this project?
+## Estrutura
 
-This project is built with:
+```text
+src/app/          rotas (home, soluções, produtos, sobre, time, contato, privacidade, API de leads)
+src/components/   UI, doodles, skills, formulário, telemetria, scroll reveal
+src/lib/          catálogo, SEO, schema de lead, entrega e campanha
+public/           mídia, fotos do time e ícones
+docs/             arquitetura, catálogo, design system, integrações, segurança e evidências
+tests/            testes unitários e E2E
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Configuração
 
-## How can I deploy this project?
+O `.env.example` documenta as variáveis:
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+- `SITE_URL`, `SITE_INDEXABLE` — canonical e indexação.
+- `COMMERCIAL_WHATSAPP` — WhatsApp comercial, quando configurado.
+- `LEAD_INTAKE_ENABLED`, `LEAD_ALLOWED_ORIGIN`, `LEAD_IDEMPOTENCY_SECRET` — captação e idempotência.
+- `RESEND_API_KEY`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL` — envio de contatos por e-mail.
+- `LEAD_INTAKE_URL`, `LEAD_INTAKE_TOKEN` — webhook de CRM com contrato verificado.
 
-## Can I connect a custom domain to my Lovable project?
+Sem `RESEND_API_KEY`, o formulário permanece desativado e responde de forma segura.
 
-Yes, you can!
+## Qualidade
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Os gates e as evidências ficam em [docs/evidence/QUALITY_GATES.md](docs/evidence/QUALITY_GATES.md): build, lint, typecheck, testes, Playwright, Lighthouse, larguras de 1440/768/375 px, formulário e busca de segredos. Capturas em [docs/evidence/SCREENSHOTS.md](docs/evidence/SCREENSHOTS.md).
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Estado desta versão (PR #2)
+
+- Redesign visual com hero em vídeo, parceiro FunilMaker, página do time e bloco do parceiro em `/produtos`.
+- Seção **Skills + MWP** com cinco doodles SVG animados e números de impacto.
+- Doodles de estoque, esteira, painel, fluxo e cadeia nas páginas internas.
+- Grade sutil de fundo em 64 px, com baixa opacidade.
+- Formulário de contato com envio opcional por e-mail (Resend), desativado sem configuração.
+- Remoção do blog e do produto Funnel Maker antigo.
+- Ajustes de conteúdo, acessibilidade e SEO.
+
+## Documentação
+
+[Discovery](docs/DISCOVERY.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Catálogo](docs/PRODUCT_CATALOG.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Integrações](docs/INTEGRATIONS.md) · [Segurança](docs/SECURITY.md) · [Deploy](docs/DEPLOYMENT.md) · [Gates de qualidade](docs/evidence/QUALITY_GATES.md) · [Handoff](docs/handoffs/STEIN-WEBSITE-001.md)

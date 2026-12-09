@@ -1,0 +1,19 @@
+import { Conversion, Intro } from '@/components/ui'
+import { DashboardDoodle } from '@/components/doodles'
+import { PageEvents } from '@/components/telemetry'
+import { metadata as createMetadata } from '@/lib/seo'
+
+const description = 'Desenvolvemos software para resolver problemas concretos de vendas, gestão e operação.'
+export const metadata = createMetadata('Sobre a SteinTech', description, '/sobre')
+
+export default function Page() {
+  return <><PageEvents path="/sobre"/><Intro label="Sobre a SteinTech" title="Engenharia para problemas reais." text={description}/>
+    <section className="shell inner-content"><div className="info-grid">
+      <article className="info-card"><h2>História</h2><p>A SteinTech apresentou seus serviços em uma primeira versão do site em 2026. Hoje desenvolve projetos próprios para alimentação, atendimento, inteligência artificial e conteúdo, e tem o FunilMaker como parceiro em CRM de vendas.</p></article>
+      <article className="info-card"><h2>Propósito</h2><p>Reduzir o trabalho manual, organizar informações e ajudar empresas a acompanhar sua operação.</p></article>
+      <article className="info-card"><h2>Visão</h2><p>Integrar software, automação e IA às rotinas de negócio com escopo claro, controles de acesso e acompanhamento da implantação.</p></article>
+    </div></section>
+    <section className="shell inner-content"><DashboardDoodle/></section>
+    <Conversion/>
+  </>
+}
