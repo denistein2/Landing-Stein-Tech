@@ -2,7 +2,7 @@ import { Intro } from '@/components/ui'
 import { PageEvents } from '@/components/telemetry'
 import { metadata as createMetadata } from '@/lib/seo'
 
-const description = 'Minuta da política de privacidade da SteinTech para revisão jurídica.'
+const description = 'Minuta da política de privacidade da Stein Technology para revisão jurídica.'
 export const metadata = { ...createMetadata('Privacidade', description, '/privacidade'), robots: { index: false, follow: true } }
 
 export default function Page() {
