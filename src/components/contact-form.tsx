@@ -66,7 +66,7 @@ export function ContactForm({ interest, enabled }: { interest: string; enabled: 
     }
   }} aria-describedby="form-info">
     <h2>Conte sobre sua empresa</h2>
-    <p id="form-info" className="form-copy">{enabled ? 'Preencha os campos obrigatórios para solicitar uma conversa.' : 'Captação indisponível neste preview. Os campos estão desativados.'}</p>
+    <p id="form-info" className="form-copy">{enabled ? 'Preencha os campos obrigatórios para solicitar uma conversa.' : 'Captação indisponível no momento. Os campos estão desativados.'}</p>
     <fieldset disabled={!enabled || busy}>
       <div className="fields">
         <label className="field">Nome (obrigatório)<input name="name" autoComplete="name" minLength={2} maxLength={100} required/></label>
