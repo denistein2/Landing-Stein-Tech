@@ -11,7 +11,7 @@ import { ScrollReveal } from '@/components/scroll-reveal'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: '%s | SteinTech' },
+  title: { default: site.name, template: '%s | Stein Technology' },
   description: site.description,
   robots: process.env.SITE_INDEXABLE === 'true' ? { index: true, follow: true } : { index: false, follow: true },
 }
