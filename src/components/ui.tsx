@@ -67,7 +67,7 @@ export function PartnerCard() {
 export function BecomePartnerCard() {
   return <article className="product-card become-partner">
     <div className="card-top"><span className="product-icon"><Handshake size={28}/></span><span className="status">Aberto</span></div>
-    <div><p className="category">Sua empresa aqui</p><h3>Seja um parceiro</h3><p>Tem um produto ou serviço que combina com o nosso? Vamos conversar.</p></div>
+    <div><p className="category">Parcerias</p><h3>Seja um parceiro</h3><p>Tem um produto ou serviço que combina com o nosso? Vamos conversar.</p></div>
     <Link className="card-link stretched-link" href={contactHref('parceria')} data-event="cta_click" data-context="/contato">Falar sobre parceria<ArrowRight size={17}/></Link>
   </article>
 }
