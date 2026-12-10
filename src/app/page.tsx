@@ -27,13 +27,13 @@ export default function Home() {
       </div>
       </div>
     </section>
-    <section className="section section-glow glow-violet" id="parceiros"><div className="shell">
-      <div className="section-head"><div><Eyebrow>Quem Caminha com a Stein Technology</Eyebrow><h2>Parceiros</h2></div></div>
-      <div className="partner-grid"><PartnerCard/><BecomePartnerCard/></div>
-    </div></section>
     <section className="section section-alt section-glow glow-right" id="projetos"><div className="shell">
       <div className="section-head"><div><Eyebrow>Feito na Stein Technology</Eyebrow><h2>Nossos projetos</h2></div><EstocagemDoodle/></div>
       <div className="product-grid">{products.map(product => <ProductCard product={product} key={product.slug}/>)}</div>
+    </div></section>
+    <section className="section section-glow glow-violet" id="parceiros"><div className="shell">
+      <div className="section-head"><div><Eyebrow>Quem Caminha com a Stein Technology</Eyebrow><h2>Parceiros</h2></div></div>
+      <div className="partner-grid"><PartnerCard/><BecomePartnerCard/></div>
     </div></section>
     <SkillsSection variant="compact"/>
     <section className="section section-line"><div className="shell process">
