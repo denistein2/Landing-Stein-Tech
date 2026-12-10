@@ -1,5 +1,5 @@
 export const site = {
-  name: 'SteinTech',
+  name: 'Stein Technology',
   description: 'Engenharia de software, automação e sistemas inteligentes para empresas que querem vender mais e operar com eficiência.',
   url: process.env.SITE_URL || 'https://steintechnology.com.br',
   whatsapp: process.env.COMMERCIAL_WHATSAPP?.match(/^\d{10,15}$/)?.[0],
@@ -24,7 +24,7 @@ export const products = [
     },
   },
   {
-    slug: 'service-desk', name: 'SteinTech Service Desk', category: 'Atendimento e Suporte',
+    slug: 'service-desk', name: 'Stein Service Desk', category: 'Atendimento e Suporte',
     status: 'Sob demanda', icon: 'support', color: 'violet',
     summary: 'Organização de chamados, triagem e registros de atendimento.',
     intro: 'Uma base pronta para levar cada chamado da triagem ao registro e à revisão do encerramento, ajustada ao fluxo de atendimento da sua equipe.',
@@ -36,7 +36,7 @@ export const products = [
     ],
   },
   {
-    slug: 'agent-factory', name: 'SteinTech Agent Factory', category: 'Agentes de IA',
+    slug: 'agent-factory', name: 'Stein Agent Factory', category: 'Agentes de IA',
     status: 'Sob demanda', icon: 'factory', color: 'violet',
     summary: 'Engenharia para especificar e orquestrar agentes de inteligência artificial.',
     intro: 'Especificações, ferramentas e governança para agentes executarem tarefas de forma rastreável, configurados para os processos da sua empresa.',
@@ -77,6 +77,6 @@ export const steps = [
 ]
 export const team: { role: string, name?: string, photo?: string, linkedin?: string, bio: string, skills: string[] }[] = [
   { role: 'CTO', name: 'Antonio Stein', photo: '/team/antonio-stein.webp', linkedin: 'https://www.linkedin.com/in/antonio-stein/', bio: 'Mais de 8 anos em TI, com foco em desenvolvimento de produto: da arquitetura e integrações à entrega de sistemas que rodam no dia a dia das empresas.', skills: ['Arquitetura de software', 'Integrações e APIs', 'Automação com IA'] },
-  { role: 'CEO', name: 'Denis Stein', photo: '/team/denis-stein.webp', linkedin: 'https://www.linkedin.com/in/denis-stein-609100120/', bio: 'Responsável pela gestão e pelo marketing da SteinTech: conduz a estratégia comercial, o posicionamento da marca e o relacionamento com os clientes.', skills: ['Gestão', 'Marketing', 'Relacionamento comercial'] },
+  { role: 'CEO', name: 'Denis Stein', photo: '/team/denis-stein.webp', linkedin: 'https://www.linkedin.com/in/denis-stein-609100120/', bio: 'Responsável pela gestão e pelo marketing da Stein Technology: conduz a estratégia comercial, o posicionamento da marca e o relacionamento com os clientes.', skills: ['Gestão', 'Marketing', 'Relacionamento comercial'] },
   { role: 'Product Owner', bio: 'Vai traduzir a necessidade do cliente em escopo, prioridades e entregas.', skills: ['Descoberta', 'Backlog', 'Validação'] },
 ]

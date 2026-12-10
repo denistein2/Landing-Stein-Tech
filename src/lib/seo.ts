@@ -3,8 +3,8 @@ import { site } from './site'
 
 export function metadata(title: string, description: string, path: string): Metadata {
   return {
-    title, description,
+    title: path === '/' ? { absolute: title } : title, description,
     alternates: { canonical: path },
-    openGraph: { title: path === '/' ? title : title + ' | SteinTech', description, url: path, siteName: site.name, locale: 'pt_BR', type: 'website', images: ['/social.png'] },
+    openGraph: { title: path === '/' ? title : title + ' | Stein Technology', description, url: path, siteName: site.name, locale: 'pt_BR', type: 'website', images: ['/social.png'] },
   }
 }

@@ -10,7 +10,7 @@ export function Mark() {
 }
 
 export function Brand() {
-  return <Link className="brand" href="/" aria-label="SteinTech, início"><Mark/><span>stein<span className="brand-accent">tech.</span></span></Link>
+  return <Link className="brand" href="/" aria-label="Stein Technology, início"><Mark/><span>stein<span className="brand-accent"> technology</span></span></Link>
 }
 
 export function ButtonLink({ href, children, variant = 'primary', down = false, external = false }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' | 'text'; down?: boolean; external?: boolean }) {
@@ -29,7 +29,7 @@ export function Header() {
 export function Footer() {
   return <footer className="site-footer"><div className="shell footer-inner"><Brand/>
     <nav aria-label="Rodapé"><Link href="/produtos">Produtos</Link><Link href="/time">Time</Link><Link href="/contato">Contato</Link><Link href="/privacidade">Privacidade</Link></nav>
-    <div className="footer-meta"><span>SteinTech</span><span lang="en">Powered by AI</span></div>
+    <div className="footer-meta"><span>Stein Technology</span><span lang="en">Powered by AI</span></div>
   </div></footer>
 }
 
