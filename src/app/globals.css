@@ -1422,3 +1422,50 @@ button:disabled {
 .product-card.reveal.is-visible {
   transition: opacity .7s ease var(--reveal-delay, 0ms), transform .2s ease, border-color .2s ease, background-color .2s ease;
 }
+/* Sites entregues (src/components/client-cases.tsx) */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.case-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  transition: border-color .18s, transform .18s;
+}
+.case-card:hover { border-color: var(--accent); }
+.case-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+}
+.case-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  flex: 1;
+}
+.case-body h3 { font-size: 1.3rem; }
+.case-body .card-link { margin-top: auto; }
+.case-delivered {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 6px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+.case-delivered li { display: flex; align-items: flex-start; gap: 8px; }
+.case-delivered svg { flex: none; margin-top: 3px; color: var(--accent); }
+@media (max-width: 760px) {
+  .case-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-card { transition: none; }
+}
