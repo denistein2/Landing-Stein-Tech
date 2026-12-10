@@ -23,7 +23,7 @@ export default function Home() {
       <div className="hero-copy">
         <h1>Ajudamos empresas a <em>vender mais</em> e perder menos tempo.</h1>
         <p>Desenvolvemos software, integrações e automações com IA para organizar vendas, atendimento e operação, com acompanhamento em cada etapa.</p>
-        <div className="actions"><ButtonLink href="#contato" down>Fale conosco</ButtonLink><ButtonLink href="/produtos" variant="secondary">Conhecer nossas soluções</ButtonLink></div>
+        <div className="actions"><ButtonLink href="#contato" down>Fale conosco</ButtonLink><ButtonLink href="/produtos" variant="secondary">Conhecer nossos produtos</ButtonLink></div>
       </div>
       </div>
     </section>
