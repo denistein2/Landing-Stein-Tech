@@ -6,7 +6,7 @@ import { PageEvents } from '@/components/telemetry'
 import { partner, products } from '@/lib/site'
 import { metadata as createMetadata } from '@/lib/seo'
 
-const description = 'Conheça o FunilMaker, nosso parceiro em CRM de vendas, e as soluções sob demanda da SteinTech para alimentação, suporte, agentes de IA e inteligência editorial.'
+const description = 'Conheça o FunilMaker, nosso parceiro em CRM de vendas, e as soluções sob demanda da Stein Technology para alimentação, suporte, agentes de IA e inteligência editorial.'
 export const metadata = createMetadata('Produtos', description, '/produtos')
 
 const partnerHighlights = [
@@ -16,9 +16,9 @@ const partnerHighlights = [
 ]
 
 export default function Page() {
-  return <><PageEvents path="/produtos"/><Intro label="Ecossistema SteinTech" title="Produtos." text={description}/>
+  return <><PageEvents path="/produtos"/><Intro label="Ecossistema Stein Technology" title="Produtos." text={description}/>
     <SkillsSection/>
-    <div className="shell section-head partner-head"><div><Eyebrow>Quem caminha com a SteinTech</Eyebrow><h2>Nossos parceiros</h2></div></div>
+    <div className="shell section-head partner-head"><div><Eyebrow>Quem caminha com a Stein Technology</Eyebrow><h2>Nossos parceiros</h2></div></div>
     <section className="shell partner" id="parceiro" aria-labelledby="parceiro-titulo">
       <div>
         <h2 id="parceiro-titulo" className="partner-title"><PartnerSymbol/>{partner.name}</h2>
@@ -33,7 +33,7 @@ export default function Page() {
       </figure>
     </section>
     <section className="shell inner-content" id="projetos" aria-labelledby="projetos-titulo">
-      <div className="section-head"><div><Eyebrow>Feito na SteinTech</Eyebrow><h2 id="projetos-titulo">Nossos projetos</h2></div></div>
+      <div className="section-head"><div><Eyebrow>Feito na Stein Technology</Eyebrow><h2 id="projetos-titulo">Nossos projetos</h2></div></div>
       <div className="product-grid catalog">{products.map(product => <ProductCard key={product.slug} product={product}/>)}</div>
       <CadeiaDoodle/>
     </section>
