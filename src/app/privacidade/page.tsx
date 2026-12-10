@@ -16,7 +16,7 @@ export default function Page() {
       <h2>Com quem compartilhamos</h2><p>Não vendemos nem cedemos seus dados a terceiros. Quando o formulário estiver habilitado, o envio da solicitação usa o serviço de e-mail Resend como operador, somente para entregar a mensagem à equipe da Stein Technology.</p>
       <h2>Por quanto tempo guardamos</h2><p>Guardamos os dados pelo tempo necessário para responder à sua solicitação e, depois, eliminamos. Se você pedir a eliminação antes, seguimos o procedimento abaixo.</p>
       <h2>Seus direitos e como exercê-los</h2><p>Você pode pedir, a qualquer momento, a confirmação de que tratamos seus dados, o acesso a eles, a correção de informações incorretas, a eliminação, a revogação do consentimento e informações sobre o compartilhamento.</p>
-      <p>Para isso, envie um e-mail para denisteinoficial@gmail.com com o assunto "Privacidade" e, se possível, o e-mail usado no formulário, para localizarmos seus dados. Respondemos em até 7 dias úteis para pedidos de revogação e eliminação, e em até 15 dias para os demais pedidos, conforme a LGPD.</p>
+      <p>Para isso, envie um e-mail para denisteinoficial@gmail.com com o assunto &ldquo;Privacidade&rdquo; e, se possível, o e-mail usado no formulário, para localizarmos seus dados. Respondemos em até 7 dias úteis para pedidos de revogação e eliminação, e em até 15 dias para os demais pedidos, conforme a LGPD.</p>
       <h2>Alterações</h2><p>Podemos atualizar esta política. A data da última revisão aparece abaixo.</p>
       <p>Última atualização: dezembro de 2026.</p>
     </div></section>
