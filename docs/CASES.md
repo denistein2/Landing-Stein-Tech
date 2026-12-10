@@ -1,6 +1,6 @@
 # Sites entregues (cases)
 
-A seção "Sites entregues" da home lista sites que a SteinTech fez para clientes. Os dados ficam em `src/lib/cases.ts`.
+A seção "Sites entregues" da home lista sites que a Stein Technology fez para clientes. Os dados ficam em `src/lib/cases.ts`.
 
 ## Regra de publicação
 
@@ -20,7 +20,7 @@ Enquanto nenhum case estiver autorizado, a seção não aparece. A home fica igu
 
 ## Ficaram de fora
 
-- **Estadia Portuguesa** (estadiaportuguesa.com.br): o site no ar hoje diz "Powered by Rede Estadia" e tem título diferente do repositório `lar-digital-vida`. Não dá para afirmar que é a versão feita pela SteinTech.
+- **Estadia Portuguesa** (estadiaportuguesa.com.br): o site no ar hoje diz "Powered by Rede Estadia" e tem título diferente do repositório `lar-digital-vida`. Não dá para afirmar que é a versão feita pela Stein Technology.
 - **Help Soluções V2**: em homologação para aprovação comercial da Help, conforme o README do repositório `help`.
 
 ## Capturas

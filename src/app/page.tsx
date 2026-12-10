@@ -9,7 +9,7 @@ import { configuredDelivery } from '@/lib/lead-delivery'
 import { products, site, steps } from '@/lib/site'
 import { metadata as createMetadata } from '@/lib/seo'
 
-export const metadata = createMetadata('SteinTech — Soluções para empresas', site.description, '/')
+export const metadata = createMetadata('Stein Technology — Soluções para empresas', site.description, '/')
 // A disponibilidade do formulário e o WhatsApp dependem do ambiente em execução, não do build.
 export const dynamic = 'force-dynamic'
 
@@ -23,18 +23,18 @@ export default function Home() {
       <div className="shell hero-content">
       <div className="hero-copy">
         <h1>Ajudamos empresas a <em>vender mais</em> e perder menos tempo.</h1>
-        <p>Criamos soluções para tirar o trabalho repetitivo do caminho e deixar a equipe focada nos clientes.</p>
-        <div className="actions"><ButtonLink href="#contato" down>Fale conosco</ButtonLink><ButtonLink href="/produtos#parceiro" variant="secondary">Conhecer o CRM FunilMaker</ButtonLink></div>
+        <p>Desenvolvemos software, integrações e automações com IA para organizar vendas, atendimento e operação, com acompanhamento em cada etapa.</p>
+        <div className="actions"><ButtonLink href="#contato" down>Fale conosco</ButtonLink><ButtonLink href="/produtos" variant="secondary">Conhecer nossos produtos</ButtonLink></div>
       </div>
       </div>
     </section>
-    <section className="section section-glow glow-violet" id="parceiros"><div className="shell">
-      <div className="section-head"><div><Eyebrow>Quem Caminha com a SteinTech</Eyebrow><h2>Parceiros</h2></div></div>
-      <div className="partner-grid"><PartnerCard/><BecomePartnerCard/></div>
-    </div></section>
     <section className="section section-alt section-glow glow-right" id="projetos"><div className="shell">
-      <div className="section-head"><div><Eyebrow>Feito na SteinTech</Eyebrow><h2>Nossos projetos</h2></div><EstocagemDoodle/></div>
+      <div className="section-head"><div><Eyebrow>Feito na Stein Technology</Eyebrow><h2>Nossos projetos</h2></div><EstocagemDoodle/></div>
       <div className="product-grid">{products.map(product => <ProductCard product={product} key={product.slug}/>)}</div>
+    </div></section>
+    <section className="section section-glow glow-violet" id="parceiros"><div className="shell">
+      <div className="section-head"><div><Eyebrow>Quem Caminha com a Stein Technology</Eyebrow><h2>Parceiros</h2></div></div>
+      <div className="partner-grid"><PartnerCard/><BecomePartnerCard/></div>
     </div></section>
     <ClientCases/>
     <SkillsSection variant="compact"/>

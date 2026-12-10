@@ -1,4 +1,4 @@
-// Sites de clientes entregues pela SteinTech.
+// Sites de clientes entregues pela Stein Technology.
 // Regra: nome, link e captura de um cliente só aparecem no site com a autorização dele
 // (`authorized: true`) e com o link conferido. A fonte de cada item está em docs/CASES.md.
 

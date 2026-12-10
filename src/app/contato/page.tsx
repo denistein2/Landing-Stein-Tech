@@ -5,7 +5,7 @@ import { configuredDelivery } from '@/lib/lead-delivery'
 import { products } from '@/lib/site'
 import { metadata as createMetadata } from '@/lib/seo'
 
-const description = 'Converse com a SteinTech sobre o seu processo e a solução mais adequada para sua empresa.'
+const description = 'Converse com a Stein Technology sobre o seu processo e a solução mais adequada para sua empresa.'
 export const metadata = createMetadata('Contato comercial', description, '/contato')
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ solucao?: string | string[] }> }) {

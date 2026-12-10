@@ -22,7 +22,7 @@ function CaseCard({ item }: { item: ClientCase }) {
 export function ClientCases() {
   if (publishedCases.length === 0) return null
   return <section className="section section-line" id="clientes"><div className="shell">
-    <div className="section-head"><div><Eyebrow>Sites Entregues</Eyebrow><h2>Quem já está no ar com a SteinTech</h2></div></div>
+    <div className="section-head"><div><Eyebrow>Sites Entregues</Eyebrow><h2>Quem já está no ar com a Stein Technology</h2></div></div>
     <div className="case-grid">{publishedCases.map(item => <CaseCard item={item} key={item.slug}/>)}</div>
   </div></section>
 }
