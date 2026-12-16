@@ -158,3 +158,21 @@ test('enabled form validates entries, retains campaign context, and confirms onl
   expect(submissions).toBe(2)
   await expect(page.getByLabel('Nome (obrigatório)')).toHaveValue('')
 })
+
+test('documentos usam nonce por resposta, com o catálogo disponível sem JS', async ({ request }) => {
+  const responses = await Promise.all([request.get('/'), request.get('/')])
+  const nonces = new Set()
+  for (const res of responses) {
+    const policy = res.headers()['content-security-policy']
+    const nonce = policy.match(/'nonce-([^']+)'/)?.[1]
+    expect(nonce).toBeTruthy()
+    expect(policy).toContain("frame-ancestors 'none'")
+    expect(policy).toContain("object-src 'none'")
+    expect(policy).not.toContain("'unsafe-eval'")
+    const html = await res.text()
+    expect(html).toContain('nonce="' + nonce + '"')
+    expect(html).toContain('Abrir a vitrine')
+    nonces.add(nonce)
+  }
+  expect(nonces.size).toBe(2)
+})
