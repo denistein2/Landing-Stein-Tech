@@ -59,7 +59,7 @@ tests/            testes unitários e E2E
 
 O `.env.example` documenta as variáveis:
 
-- `SITE_URL`, `SITE_INDEXABLE` — canonical e indexação.
+- `SITE_URL`, `SITE_INDEXABLE` — em produção Vercel o host steintechnology.com.br permite indexação por padrão. Use SITE_INDEXABLE=false para suspender. Previews ficam em noindex. Consulte docs/SECURITY.md.
 - `COMMERCIAL_WHATSAPP` — WhatsApp comercial, quando configurado.
 - `LEAD_INTAKE_ENABLED`, `LEAD_ALLOWED_ORIGIN`, `LEAD_IDEMPOTENCY_SECRET` — captação e idempotência.
 - `RESEND_API_KEY`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL` — envio de contatos por e-mail.
