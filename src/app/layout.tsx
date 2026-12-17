@@ -1,3 +1,5 @@
+import { headers } from 'next/headers'
+import { allowIndexing } from '@/lib/indexing'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import '@fontsource-variable/manrope'
@@ -9,11 +11,14 @@ import { Header, Footer } from '@/components/ui'
 import { ClickEvents } from '@/components/telemetry'
 import { ScrollReveal } from '@/components/scroll-reveal'
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: site.name, template: '%s | Stein Technology' },
-  description: site.description,
-  robots: process.env.SITE_INDEXABLE === 'true' ? { index: true, follow: true } : { index: false, follow: true },
+export async function generateMetadata(): Promise<Metadata> {
+  const host = (await headers()).get('host')
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: site.name, template: '%s | Stein Technology' },
+    description: site.description,
+    robots: { index: allowIndexing(process.env, host), follow: true },
+  }
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
