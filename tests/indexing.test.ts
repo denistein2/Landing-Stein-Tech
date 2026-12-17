@@ -13,3 +13,13 @@ test('somente o domínio oficial de produção pode ser indexado', () => {
   assert.equal(allowIndexing(production, 'preview.example'), false)
   assert.equal(allowIndexing(production, null), false)
 })
+
+test('produção na Netlify também pode ser indexada, só no domínio oficial', () => {
+  const host = 'steintechnology.com.br'
+  const netlify = { CONTEXT: 'production' }
+  assert.equal(allowIndexing(netlify, host), true)
+  assert.equal(allowIndexing({ ...netlify, SITE_INDEXABLE: 'false' }, host), false)
+  assert.equal(allowIndexing({ CONTEXT: 'deploy-preview', SITE_INDEXABLE: 'true' }, host), false)
+  assert.equal(allowIndexing({ CONTEXT: 'branch-deploy' }, host), false)
+  assert.equal(allowIndexing(netlify, 'deploy-preview-9--landing-stein-tech.netlify.app'), false)
+})
