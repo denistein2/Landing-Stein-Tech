@@ -66,3 +66,39 @@ test('WhatsApp configurado aparece no celular e identifica o produto', async ({ 
   expect(new URL(href!).searchParams.get('text')).toContain('ERP Food Control')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
 })
+
+test('HTML de produção e preview respeita domínio, sitemap e exceção de privacidade', async ({ playwright }) => {
+  // Use only a local server built with CONTEXT=production, with no CONTEXT at runtime.
+  const port = process.env.QA_NETLIFY_PORT
+  test.skip(!port, 'Requires local Netlify production build fixture')
+  expect(port).toMatch(/^\d{1,5}$/)
+  const official = 'steintechnology.com.br'
+  for (const host of [official, 'preview.netlify.app']) {
+    const api = await playwright.request.newContext({
+      baseURL: 'http://127.0.0.1:' + port,
+      extraHTTPHeaders: { Host: host },
+      maxRedirects: 0,
+    })
+    try {
+      const xml = await (await api.get('/sitemap.xml')).text()
+      const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, value]) => {
+        const url = new URL(value)
+        expect(url.origin).toBe('https://' + official)
+        return url.pathname
+      })
+      expect(new Set(paths).size).toBe(11)
+      expect(paths).not.toContain('/privacidade')
+      for (const path of [...paths, '/privacidade']) {
+        const response = await api.get(path)
+        expect(response.status(), path).toBe(200)
+        const html = await response.text()
+        const expected = host === official && path !== '/privacidade' ? 'index' : 'noindex'
+        expect(html, path).toContain('name="robots" content="' + expected + ', follow"')
+        expect(html.match(/rel="canonical"/g)).toHaveLength(1)
+        expect(html).toContain('rel="canonical" href="https://' + official + (path === '/' ? '' : path) + '"')
+      }
+    } finally {
+      await api.dispose()
+    }
+  }
+})
