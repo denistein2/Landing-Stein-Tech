@@ -1,0 +1,104 @@
+import { test, expect } from '@playwright/test'
+
+test('consultoria pública tem rota, texto legível, dados estruturados e contato específico', async ({ page, request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).toContain('/consultoria</loc>')
+  await page.goto('/')
+  await page.getByRole('navigation', { name: 'Principal', exact: true }).getByRole('link', { name: 'Consultoria' }).click()
+  await expect(page).toHaveURL(/\/consultoria$/)
+  await expect(page.getByText('Primeiros 30 minutos')).toBeVisible()
+  await page.getByRole('link', { name: 'Solicitar uma conversa' }).click()
+  await expect(page.getByLabel('Solução de interesse')).toHaveValue('consultoria')
+  const link = page.getByRole('link', { name: 'Escolher contato no WhatsApp' })
+  await expect(link).toHaveAttribute('href', /^https:\/\/wa.me\/\?text=/)
+  await page.getByLabel('Qual é a sua dificuldade?').fill('Tempo & fila')
+  expect(new URL((await link.getAttribute('href'))!).searchParams.get('text')).toContain('Consultoria de IA.\nTempo & fila')
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
+  await page.getByText('Copiar mensagem', { exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('manualmente')
+  for (const path of ['/consultoria', '/produtos/erp-food-control']) {
+    const response = await request.get(path)
+    const html = await response.text()
+    expect(html).toContain('noindex')
+    expect(html).toContain('application/ld+json')
+    expect(html).toContain('Perguntas frequentes')
+  }
+})
+
+test('o saldo da encomenda zera antes da retirada e reinicia sem pagamento', async ({ page }) => {
+  await page.goto('/produtos/erp-food-control')
+  const ticket = page.getByRole('region', { name: 'Simulação de uma encomenda' })
+  await expect(ticket.getByText('Voltar')).toBeDisabled()
+  await expect(ticket.getByText('Simular retirada')).toHaveCount(0)
+  await ticket.getByText('Conferir preparo').click()
+  await ticket.getByText('Ir para o caixa').click()
+  await expect(ticket.getByText(/39,95/)).toHaveCount(2)
+  await ticket.getByText('Simular recebimento').click()
+  await expect(ticket.getByText(/0,00/)).toHaveCount(1)
+  await ticket.getByText('Voltar').click()
+  await expect(ticket.getByText('Simular retirada')).toHaveCount(0)
+  await ticket.getByText('Simular recebimento').click()
+  await ticket.getByText('Simular retirada').click()
+  await ticket.getByText('Recomeçar').click()
+  await expect(ticket.getByText('Voltar')).toBeDisabled()
+})
+
+test('vitrine abre somente a pedido, mantém saída externa e fecha sem sair do ERP', async ({ page }) => {
+  await page.route('https://stein-vitrine-natal.vercel.app/**', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<p>Catálogo de teste</p>' }))
+  await page.goto('/')
+  await page.locator('.hero-example').click()
+  await expect(page).toHaveURL(/erp-food-control#vitrine$/)
+  await expect(page.locator('#vitrine iframe')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Experimentar a vitrine' }).click()
+  await expect(page.frameLocator('#vitrine iframe').getByText('Catálogo de teste')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Abrir em outra aba' })).toHaveAttribute('href', 'https://stein-vitrine-natal.vercel.app/')
+  await page.getByRole('button', { name: 'Fechar vitrine' }).click()
+  await expect(page.locator('#vitrine iframe')).toHaveCount(0)
+})
+
+test('WhatsApp configurado aparece no celular e identifica o produto', async ({ page }) => {
+  const url = process.env.QA_ENABLED_URL
+  test.skip(!url, 'Requires isolated form fixture server')
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto(url + '/produtos/erp-food-control')
+  await expect(page.locator('header .commercial')).toBeVisible()
+  const href = await page.locator('main .commercial').getAttribute('href')
+  expect(new URL(href!).searchParams.get('text')).toContain('ERP Food Control')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})
+
+test('HTML de produção e preview respeita domínio, sitemap e exceção de privacidade', async ({ playwright }) => {
+  // Use only a local server built with CONTEXT=production, with no CONTEXT at runtime.
+  const port = process.env.QA_NETLIFY_PORT
+  test.skip(!port, 'Requires local Netlify production build fixture')
+  expect(port).toMatch(/^\d{1,5}$/)
+  const official = 'steintechnology.com.br'
+  for (const host of [official, 'preview.netlify.app']) {
+    const api = await playwright.request.newContext({
+      baseURL: 'http://127.0.0.1:' + port,
+      extraHTTPHeaders: { Host: host },
+      maxRedirects: 0,
+    })
+    try {
+      const xml = await (await api.get('/sitemap.xml')).text()
+      const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, value]) => {
+        const url = new URL(value)
+        expect(url.origin).toBe('https://' + official)
+        return url.pathname
+      })
+      expect(new Set(paths).size).toBe(11)
+      expect(paths).not.toContain('/privacidade')
+      for (const path of [...paths, '/privacidade']) {
+        const response = await api.get(path)
+        expect(response.status(), path).toBe(200)
+        const html = await response.text()
+        const expected = host === official && path !== '/privacidade' ? 'index' : 'noindex'
+        expect(html, path).toContain('name="robots" content="' + expected + ', follow"')
+        expect(html.match(/rel="canonical"/g)).toHaveLength(1)
+        expect(html).toContain('rel="canonical" href="https://' + official + (path === '/' ? '' : path) + '"')
+      }
+    } finally {
+      await api.dispose()
+    }
+  }
+})
