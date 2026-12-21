@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
     "font-src 'self'",
     "media-src 'self'",
     development ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
-    "frame-src 'none'", "frame-ancestors 'none'", "base-uri 'none'",
+    "frame-src https://stein-vitrine-natal.vercel.app", "frame-ancestors 'none'", "base-uri 'none'",
     "object-src 'none'", "form-action 'self'",
   ].join('; ')
   const headers = new Headers(request.headers)

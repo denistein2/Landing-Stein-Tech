@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: { default: site.name, template: '%s | Stein Technology' },
     description: site.description,
-    robots: { index: allowIndexing(process.env, host), follow: true },
+    robots: { index: allowIndexing(process.env, host, process.env.STEIN_BUILD_INDEX_MODE), follow: true },
   }
 }
 

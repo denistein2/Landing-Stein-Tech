@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, Utensils, Headset, Bot, PenLine, UserRound, Handshake } from 'lucide-react'
+import { MessageCircle, ArrowDown, ArrowRight, ArrowUpRight, Utensils, Headset, Bot, PenLine, UserRound, Handshake } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { MobileNav } from './mobile-nav'
-import { contactHref, nav, site, team, type Product, partner } from '@/lib/site'
+import { contactHref, interests, nav, site, team, type Product, partner } from '@/lib/site'
 
 export function Mark() {
   return <span aria-hidden="true" className="brand-mark"><i/><i/><i/></span>
@@ -21,14 +21,14 @@ export function Header() {
   return <header className="site-header"><div className="shell header-inner">
     <Brand/>
     <nav aria-label="Principal" className="desktop-nav">{nav.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
-    <ButtonLink href="/contato" variant="secondary">Fale conosco</ButtonLink>
+    {site.whatsapp ? <WhatsAppLink/> : <ButtonLink href="/contato" variant="secondary">Fale conosco</ButtonLink>}
     <MobileNav/>
   </div></header>
 }
 
 export function Footer() {
   return <footer className="site-footer"><div className="shell footer-inner"><Brand/>
-    <nav aria-label="Rodapé"><Link href="/produtos">Produtos</Link><Link href="/time">Time</Link><Link href="/contato">Contato</Link><Link href="/privacidade">Privacidade</Link></nav>
+    <nav aria-label="Rodapé"><Link href="/produtos">Produtos</Link><Link href="/consultoria">Consultoria</Link><Link href="/time">Time</Link><Link href="/contato">Contato</Link><Link href="/privacidade">Privacidade</Link></nav>
     <div className="footer-meta"><span>Stein Technology</span><span lang="en">Powered by AI</span></div>
   </div></footer>
 }
@@ -83,9 +83,14 @@ export function TeamGrid() {
   </li>)}</ul>
 }
 
-export function WhatsAppLink() {
+export function WhatsAppLink({ interest }: { interest?: string }) {
   if (!site.whatsapp) return null
-  return <a className="card-link" href={'https://wa.me/' + site.whatsapp} data-event="whatsapp_click">Conversar pelo WhatsApp ↗</a>
+  const item = interests.find(option => option.slug === interest)
+  const text = item ? 'Olá, Stein! Quero conversar sobre ' + item.name + '.' : 'Olá, Stein! Quero conversar com a equipe comercial.'
+  return <a className="button commercial" href={'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent(text)}
+    target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-context={item?.slug || 'contato'}>
+    <MessageCircle size={19} aria-hidden="true"/><span>WhatsApp</span>
+  </a>
 }
 
 export function Conversion() {

@@ -23,3 +23,13 @@ test('produção na Netlify também pode ser indexada, só no domínio oficial',
   assert.equal(allowIndexing({ CONTEXT: 'branch-deploy' }, host), false)
   assert.equal(allowIndexing(netlify, 'deploy-preview-9--landing-stein-tech.netlify.app'), false)
 })
+
+test('a função sem CONTEXT usa o build da Netlify e respeita bloqueios explícitos', () => {
+  const host = 'steintechnology.com.br'
+  assert.equal(allowIndexing({}, host, 'production'), true)
+  assert.equal(allowIndexing({}, 'preview.netlify.app', 'production'), false)
+  assert.equal(allowIndexing({ CONTEXT: 'deploy-preview' }, host, 'production'), false)
+  assert.equal(allowIndexing({ SITE_INDEXABLE: 'false' }, host, 'production'), false)
+  assert.equal(allowIndexing({ SITE_INDEXABLE: 'true' }, host, 'blocked'), false)
+  assert.equal(allowIndexing({}, host), false)
+})

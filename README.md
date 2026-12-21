@@ -59,13 +59,15 @@ tests/            testes unitários e E2E
 
 O `.env.example` documenta as variáveis:
 
-- `SITE_URL`, `SITE_INDEXABLE` — em produção Vercel o host steintechnology.com.br permite indexação por padrão. Use SITE_INDEXABLE=false para suspender. Previews ficam em noindex. Consulte docs/SECURITY.md.
+- `SITE_URL`, `SITE_INDEXABLE` — em produção Netlify ou Vercel o host steintechnology.com.br permite indexação por padrão. Use SITE_INDEXABLE=false para suspender. Previews ficam em noindex. Consulte docs/SECURITY.md.
 - `COMMERCIAL_WHATSAPP` — WhatsApp comercial, quando configurado.
 - `LEAD_INTAKE_ENABLED`, `LEAD_ALLOWED_ORIGIN`, `LEAD_IDEMPOTENCY_SECRET` — captação e idempotência.
 - `RESEND_API_KEY`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL` — envio de contatos por e-mail.
 - `LEAD_INTAKE_URL`, `LEAD_INTAKE_TOKEN` — webhook de CRM com contrato verificado.
 
-Sem `RESEND_API_KEY`, o formulário permanece desativado e responde de forma segura.
+Para ativar o formulário, configure o adaptador de e-mail ou o webhook autorizado, a origem exata sem barra final, uma chave privada de idempotência com ao menos 32 caracteres e LEAD_INTAKE_ENABLED=true no servidor. Sem configuração completa, o visitante prepara uma mensagem e confirma o envio no WhatsApp por conta própria. Sem COMMERCIAL_WHATSAPP, o aplicativo abre o seletor de contatos. Esse fluxo não gera recibo no site.
+
+Veja o [briefing e o roteiro de revisão do portal](docs/handoffs/STEIN-PORTAL-001.md).
 
 ## Qualidade
 

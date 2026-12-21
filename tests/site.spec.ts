@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-const routes = ['/', '/solucoes', '/produtos', '/produtos/erp-food-control',
+const routes = ['/', '/solucoes', '/consultoria', '/produtos', '/produtos/erp-food-control',
   '/produtos/service-desk', '/produtos/agent-factory', '/produtos/agent-content', '/time', '/sobre', '/contato', '/privacidade']
 
 test('all pages render with canonical, unique title and valid internal links', async ({ page, request }) => {
@@ -32,12 +32,12 @@ test('mobile menu navigates and closes, product CTA carries the selected product
   await page.goto('/')
   await page.getByRole('link', { name: 'Fale conosco' }).click()
   await expect(page).toHaveURL(/#contato$/)
-  await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Copiar mensagem' })).toBeVisible()
   await page.goto('/produtos/erp-food-control')
   await page.getByRole('link', { name: 'Conversar sobre o projeto' }).click()
   await expect(page.getByLabel('Solução de interesse')).toHaveValue('erp-food-control')
-  await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeDisabled()
-  await expect(page.getByText('Captação indisponível', { exact: false })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Copiar mensagem' })).toBeVisible()
+  await expect(page.getByText('O envio automático está indisponível', { exact: false })).toBeVisible()
 })
 
 test('home links to the partner on the products page and keeps projects and team placeholders', async ({ page }) => {
@@ -108,7 +108,7 @@ test('preview endpoint returns a genuine unavailable status', async ({ request, 
 for (const viewport of [{ width: 375, height: 812 }, { width: 768, height: 1024 }, { width: 1440, height: 1000 }]) {
   test('responsive layout at ' + viewport.width, async ({ page }) => {
     await page.setViewportSize(viewport)
-    for (const route of ['/', '/produtos', '/produtos/erp-food-control', '/time', '/sobre', '/contato']) {
+    for (const route of ['/', '/consultoria', '/produtos', '/produtos/erp-food-control', '/time', '/sobre', '/contato']) {
       await page.goto(route)
       await page.evaluate(() => document.fonts.ready)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width)
