@@ -4,10 +4,15 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { leadSchema } from '@/lib/lead-schema'
-import { products } from '@/lib/site'
+import { ContactDraft } from './contact-draft'
+import { interests } from '@/lib/site'
 import { currentCampaign, track } from './telemetry'
 
-export function ContactForm({ interest, enabled }: { interest: string; enabled: boolean }) {
+export function ContactForm({ interest, enabled, number }: { interest: string; enabled: boolean; number?: string }) {
+  return enabled ? <DeliveryForm interest={interest}/> : <ContactDraft interest={interest} number={number}/>
+}
+
+function DeliveryForm({ interest }: { interest: string }) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const started = useRef(false)
@@ -17,7 +22,7 @@ export function ContactForm({ interest, enabled }: { interest: string; enabled: 
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!enabled || processing.current) return
+    if (processing.current) return
     const form = event.currentTarget
     const inputs = Object.fromEntries(new FormData(form))
     const result = leadSchema.safeParse({ ...inputs, campaign: campaign.current })
@@ -60,21 +65,21 @@ export function ContactForm({ interest, enabled }: { interest: string; enabled: 
   }
 
   return <form className="form-panel" onSubmit={submit} onFocus={() => {
-    if (!started.current && enabled) {
+    if (!started.current) {
       started.current = true
       track('form_start', interest || 'contato')
     }
   }} aria-describedby="form-info">
     <h2>Conte sobre sua empresa</h2>
-    <p id="form-info" className="form-copy">{enabled ? 'Preencha os campos obrigatórios para solicitar uma conversa.' : 'Captação indisponível no momento. Os campos estão desativados.'}</p>
-    <fieldset disabled={!enabled || busy}>
+    <p id="form-info" className="form-copy">Preencha os campos obrigatórios para solicitar uma conversa.</p>
+    <fieldset disabled={busy}>
       <div className="fields">
         <label className="field">Nome (obrigatório)<input name="name" autoComplete="name" minLength={2} maxLength={100} required/></label>
         <label className="field">Empresa (obrigatório)<input name="company" autoComplete="organization" minLength={2} maxLength={120} required/></label>
         <label className="field">E-mail (obrigatório)<input name="email" type="email" autoComplete="email" maxLength={160} required/></label>
         <label className="field">WhatsApp<input name="whatsapp" type="tel" autoComplete="tel" maxLength={24}/></label>
         <label className="field">Segmento<input name="sector" maxLength={100}/></label>
-        <label className="field">Solução de interesse (obrigatório)<select name="interest" required defaultValue={interest}><option value="" disabled>Selecione</option>{products.map(product => <option key={product.slug} value={product.slug}>{product.name}</option>)}<option value="parceria">Quero ser parceiro</option><option value="outra">Outra solução</option></select></label>
+        <label className="field">Solução de interesse (obrigatório)<select name="interest" required defaultValue={interest}><option value="" disabled>Selecione</option>{interests.map(product => <option key={product.slug} value={product.slug}>{product.name}</option>)}</select></label>
         <label className="field wide">Como conheceu a Stein Technology?<select name="source" defaultValue="site"><option value="site">Site da Stein Technology</option><option value="indicacao">Indicação</option><option value="busca">Busca</option><option value="redes-sociais">Redes sociais</option><option value="outro">Outro</option></select></label>
         <label className="field wide">Principal dificuldade<textarea name="difficulty" maxLength={800} placeholder="Qual desafio você quer resolver?"/></label>
       </div>

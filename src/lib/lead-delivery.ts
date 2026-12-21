@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto'
 import { z } from 'zod'
 import type { Lead } from './lead-schema'
-import { products } from './site'
+import { interests } from './site'
 
 const receiptSchema = z.object({ received: z.literal(true), receiptId: z.string().trim().min(1).max(128) })
 const emailReceiptSchema = z.object({ id: z.string().trim().min(1).max(128) })
@@ -80,7 +80,7 @@ function emailDelivery(apiKey: string, to: string | undefined, from: string | un
 const oneLine = (value: string) => value.replace(/\s+/g, ' ').trim()
 
 function emailText(lead: Lead) {
-  const interest = products.find(product => product.slug === lead.interest)?.name
+  const interest = interests.find(product => product.slug === lead.interest)?.name
     || (lead.interest === 'parceria' ? 'Quero ser parceiro' : 'Outra necessidade')
   const campaign = Object.entries(lead.campaign).map(([key, value]) => key + '=' + value).join(', ')
   const rows = [

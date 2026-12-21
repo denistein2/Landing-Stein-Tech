@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { headers } from 'next/headers'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
@@ -18,6 +19,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function Home() {
   const nonce = (await headers()).get('x-nonce') ?? undefined
+  const enabled = Boolean(configuredDelivery())
   const demo = products.find(p => p.slug === 'erp-food-control')?.demo
   const jsonLd = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url }
   return <>
@@ -35,12 +37,12 @@ export default async function Home() {
             <ButtonLink href="/produtos" variant="secondary">Conhecer nossos produtos</ButtonLink>
           </div>
         </div>
-        {demo && <a className="hero-example" href={demo.url} target="_blank" rel="noopener noreferrer" data-event="cta_click" data-context="demo-vitrine">
+        {demo && <Link className="hero-example" href="/produtos/erp-food-control#vitrine" data-event="cta_click" data-context="demo-vitrine">
           <div className="example-heading"><span>Demonstração</span>Pedidos pelo WhatsApp</div>
           <Image src={demo.image} alt={demo.alt} width={1440} height={900} sizes="(max-width: 960px) 90vw, 43vw" preload/>
-          <div className="example-footer"><strong>Abrir a vitrine</strong><ArrowUpRight aria-hidden size={19}/></div>
+          <div className="example-footer"><strong>Abrir a vitrine no ERP</strong><ArrowUpRight aria-hidden size={19}/></div>
           <small>Confeitaria fictícia. Nenhum pedido é registrado.</small>
-        </a>}
+        </Link>}
       </div>
     </section>
     <section className="section section-alt section-glow glow-right" id="projetos"><div className="shell">
@@ -51,6 +53,10 @@ export default async function Home() {
       <div className="section-head"><div><Eyebrow>Quem Caminha com a Stein Technology</Eyebrow><h2>Parceiros</h2></div></div>
       <div className="partner-grid"><PartnerCard/><BecomePartnerCard/></div>
     </div></section>
+    <section className="shell consult-strip">
+      <div><Eyebrow>Consultoria de IA</Eyebrow><h2>O que vale a pena automatizar?</h2></div>
+      <ButtonLink href="/consultoria">Ver como funciona</ButtonLink>
+    </section>
     <ClientCases/>
     <SkillsSection variant="compact"/>
     <section className="section section-line"><div className="shell process">
@@ -58,8 +64,8 @@ export default async function Home() {
       <ol className="steps">{steps.map(([title, text], index) => <li key={title}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
     </div></section>
     <section className="section section-line section-glow glow-right" id="contato"><div className="shell contact-grid home-contact">
-      <div><Eyebrow>Contato</Eyebrow><h2>Vamos conversar sobre sua empresa.</h2><p>Conte onde a equipe perde tempo ou vendas. Avaliamos o contexto e combinamos o próximo passo.</p><WhatsAppLink/></div>
-      <ContactForm interest="" enabled={Boolean(configuredDelivery())}/>
+      <div><Eyebrow>Contato</Eyebrow><h2>Vamos conversar sobre sua empresa.</h2><p>Conte onde a equipe perde tempo ou vendas. Avaliamos o contexto e combinamos o próximo passo.</p>{enabled && <WhatsAppLink/>}</div>
+      <ContactForm number={site.whatsapp} interest="" enabled={enabled}/>
     </div></section>
   </>
 }

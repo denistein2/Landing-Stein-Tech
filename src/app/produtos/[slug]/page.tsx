@@ -1,8 +1,9 @@
-import Image from 'next/image'
+import { Storefront } from '@/components/storefront'
+import { CounterDemo } from '@/components/counter-demo'
+import { Questions, ServiceData } from '@/components/landing'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
-import { ButtonLink, Intro } from '@/components/ui'
+import { ButtonLink, Intro, Eyebrow, WhatsAppLink } from '@/components/ui'
 import { PageEvents } from '@/components/telemetry'
 import { contactHref, products } from '@/lib/site'
 import { metadata } from '@/lib/seo'
@@ -15,25 +16,39 @@ const find = (slug: string) => products.find(product => product.slug === slug)
 export async function generateMetadata({ params }: Props) {
   const product = find((await params).slug)
   if (!product) notFound()
-  return metadata(product.name, product.summary, '/produtos/' + product.slug)
+  const title = product.slug === 'erp-food-control' ? 'ERP Food Control para docerias e confeitarias' : product.name
+  return metadata(title, product.summary, '/produtos/' + product.slug)
 }
 
 export default async function Page({ params }: Props) {
   const product = find((await params).slug)
   if (!product) notFound()
   return <><PageEvents path={'/produtos/' + product.slug} product={product.slug}/>
-    <Intro label={product.category} title={product.name} text={product.intro}>
+    <ServiceData name={product.name} path={'/produtos/' + product.slug} description={product.summary}/>
+    {product.slug === 'erp-food-control' ? <section className="shell landing-split">
+      <div>
+        <Eyebrow>Docerias e confeitarias · {product.status}</Eyebrow>
+        <h1>{product.name}</h1>
+        <p>{product.intro}</p>
+        <div className="actions">
+          <ButtonLink href="#vitrine" down>Ver vitrine da doceria</ButtonLink>
+          <ButtonLink href={contactHref(product.slug)} variant="secondary">Conversar sobre o projeto</ButtonLink>
+          <WhatsAppLink interest={product.slug}/>
+        </div>
+      </div>
+      <CounterDemo/>
+    </section> : <Intro label={product.category} title={product.name} text={product.intro}>
       <div className="actions"><span className="status">{product.status}</span></div>
       <ButtonLink href={contactHref(product.slug)}>Conversar sobre o projeto</ButtonLink>
-    </Intro>
+    </Intro>}
+    {'demo' in product && product.demo && <Storefront demo={product.demo}/>}
     <section className="shell inner-content"><div className="info-grid">{product.points.map(([title, description]) => <article className="info-card" key={title}><h2>{title}</h2><p>{description}</p></article>)}</div>
-      {'demo' in product && product.demo && <figure className="product-shot">
-        <a href={product.demo.url} target="_blank" rel="noopener noreferrer" aria-label={'Abrir demonstração do ' + product.name + ' em nova aba'}>
-          <Image src={product.demo.image} alt={product.demo.alt} width={1440} height={900} sizes="(max-width: 900px) 100vw, 1100px"/>
-        </a>
-        <figcaption><span>{product.demo.caption}</span><a className="card-link" href={product.demo.url} target="_blank" rel="noopener noreferrer">Ver demonstração <ArrowUpRight size={16}/></a></figcaption>
-      </figure>}
       <div className="actions"><Link className="card-link" href="/produtos">← Voltar aos produtos</Link></div>
     </section>
+    {product.slug === 'erp-food-control' && <Questions items={[
+      ['Como descontar o sinal de uma encomenda?', 'Em uma venda de R$ 79,90 com R$ 39,95 de sinal, faltam R$ 39,95. A simulação mostra a conferência desse saldo antes da retirada.'],
+      ['O pedido da vitrine entra no caixa?', 'A vitrine é uma demonstração independente. Ela não registra vendas nem recebe pagamentos.'],
+      ['Posso conhecer o sistema com a rotina da minha loja?', 'Sim. Conte como sua equipe organiza vendas, encomendas e estoque para combinar uma apresentação sob demanda.'],
+    ]}/>}
   </>
 }

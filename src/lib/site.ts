@@ -1,20 +1,22 @@
+import { commercialNumber } from './commercial'
+
 export const site = {
   name: 'Stein Technology',
   description: 'Engenharia de software, automação e sistemas inteligentes para empresas que querem vender mais e operar com eficiência.',
   url: process.env.SITE_URL || 'https://steintechnology.com.br',
-  whatsapp: process.env.COMMERCIAL_WHATSAPP?.match(/^\d{10,15}$/)?.[0],
+  whatsapp: commercialNumber(process.env.COMMERCIAL_WHATSAPP),
 }
 
 export const products = [
   {
     slug: 'erp-food-control', name: 'ERP Food Control', category: 'Gestão para Alimentação',
     status: 'Sob demanda', icon: 'food', color: 'green',
-    summary: 'ERP e ponto de venda para negócios de alimentação.',
-    intro: 'Um ERP para rotinas de food service, com uma base pronta para começar e módulos personalizados de acordo com a operação de cada cliente.',
+    summary: 'Sistema para docerias e confeitarias com venda no balcão, controle de estoque e conferência de caixa.',
+    intro: 'Acompanhe as vendas da sua doceria, confira o estoque do balcão e veja quanto falta receber na retirada de uma encomenda.',
     points: [
-      ['Vendas', 'Venda por Pix, histórico e estorno, sob demanda ou com integração a gateways de pagamento.'],
-      ['Estoque', 'Proposta de venda documentada com estoque e balcão.'],
-      ['Escopo', 'De acordo com a sua necessidade.'],
+      ['Venda no balcão', 'Registre os produtos vendidos e consulte o histórico do ponto de venda.'],
+      ['Estoque', 'Confira a movimentação dos produtos que saíram do balcão.'],
+      ['Conferência de caixa', 'Compare os valores das vendas e dos estornos com o que foi recebido.'],
     ],
     demo: {
       url: 'https://stein-vitrine-natal.vercel.app/',
@@ -61,9 +63,15 @@ export type Product = typeof products[number]
 export const nav = [
   { href: '/solucoes', label: 'Soluções' },
   { href: '/produtos', label: 'Produtos' },
+  { href: '/consultoria', label: 'Consultoria' },
   { href: '/time', label: 'Time' },
   { href: '/sobre', label: 'Sobre' },
 ]
+export const consultation = { slug: 'consultoria', name: 'Consultoria de IA' } as const
+export const interests = [...products, consultation,
+  { slug: 'parceria', name: 'Quero ser parceiro' },
+  { slug: 'outra', name: 'Outra solução' },
+] as const
 export const contactHref = (slug?: string) => '/contato' + (slug ? '?solucao=' + slug : '')
 export const partner = {
   name: 'FunilMaker',
