@@ -274,6 +274,7 @@ pre{white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif;background:light-dar
         <div><label class="label" for="fDate">Dia *</label><select class="in" id="fDate" required></select></div>
         <div><label class="label" for="fTime">Horário *</label><select class="in" id="fTime" required></select></div>
       </div>
+      <p id="dayNote" role="alert" style="font-size:14px;font-weight:700;color:var(--wine);margin:6px 0 0"></p>
       <p class="soft" id="eveNote" hidden style="font-size:13px;margin:6px 0 0">Aos sábados atendemos até as 14h.</p>
       <span class="label">Forma de pagamento *</span>
       <div class="opts">
@@ -394,9 +395,18 @@ const val=id=>$('#'+id).value.trim();
 const rec=()=>document.querySelector('input[name=rec]:checked').value;
 const isDelivery=()=>rec()!=='Retirada na confeitaria';
 function toggleAddr(){const d=isDelivery();$('#addr').hidden=!d;$('#addr').querySelectorAll('[data-req]').forEach(i=>i.required=d);renderSummary()}
-function renderDays(){
+function renderDays(days=pickups(new Date())){
  const prev=$('#fDate').value;
- $('#fDate').innerHTML='<option value="">Escolha</option>'+pickups(new Date()).map(d=>`<option value="${iso(d)}"${iso(d)===prev?' selected':''}>${pad(d.getDate())}/${pad(d.getMonth()+1)} · ${d.toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','')}</option>`).join('');
+ $('#fDate').innerHTML='<option value="">Escolha</option>'+days.map(d=>`<option value="${iso(d)}"${iso(d)===prev?' selected':''}>${pad(d.getDate())}/${pad(d.getMonth()+1)} · ${d.toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','')}</option>`).join('');
+}
+// O prazo pode vencer com o pedido aberto: refaz a lista e devolve false se o dia escolhido deixou de valer.
+function syncDays(){
+ const f=$('#fDate'),had=f.value,label=had&&f.selectedOptions[0].textContent,days=pickups(new Date());
+ if([...f.options].slice(1).map(o=>o.value).join()===days.map(iso).join())return true;
+ renderDays(days);renderSlots();buildMsg();
+ if(!had||f.value)return true;
+ $('#dayNote').textContent=`O prazo para ${label} terminou. Escolha outro dia.`;$('#copySt').textContent='';
+ return false;
 }
 function renderSlots(){
  const v=$('#fDate').value,eve=!!v&&new Date(v+'T12:00').getDay()===6,prev=$('#fTime').value,s=eve?SLOTS.slice(0,3):SLOTS;
@@ -442,7 +452,7 @@ document.addEventListener('click',e=>{
  else if(b.dataset.del){cart.splice(+b.dataset.del,1);renderCart()}
  else if(b.hasAttribute('data-close'))closeAll();
  else if(b.id==='cartBtn'||b.id==='cartBar'||b.id==='toastGo'){$('#toast').classList.remove('show');openSheet('#cart')}
- else if(b.id==='toCheckout'&&cart.length){renderDays();renderSlots();renderSummary();openSheet('#checkout')}
+ else if(b.id==='toCheckout'&&cart.length){syncDays();renderSummary();openSheet('#checkout')}
 });
 $('#dMinus').addEventListener('click',()=>{if(q>1){q--;updQ()}});
 $('#dPlus').addEventListener('click',()=>{if(q<99){q++;updQ()}});
@@ -463,16 +473,17 @@ form.addEventListener('input',e=>{
  if(e.target.id==='fCep'){e.target.value=maskCep(e.target.value);lookupCep(e.target.value)}
  buildMsg();
 });
-form.addEventListener('change',e=>{if(e.target.name==='rec')toggleAddr();if(e.target.id==='fDate')renderSlots();buildMsg()});
-$('#sendWa').addEventListener('click',e=>{if(!cart.length||!form.checkValidity()){e.preventDefault();form.reportValidity();return}buildMsg()});
+form.addEventListener('change',e=>{if(e.target.name==='rec')toggleAddr();if(e.target.id==='fDate'){$('#dayNote').textContent='';renderSlots()}buildMsg()});
+$('#sendWa').addEventListener('click',e=>{if(!syncDays()||!cart.length||!form.checkValidity()){e.preventDefault();form.reportValidity();return}buildMsg()});
 $('#copyMsg').addEventListener('click',async()=>{
+ if(!syncDays()){$('#fDate').focus();return}
  const m=buildMsg();
  try{await navigator.clipboard.writeText(m);$('#copySt').textContent='Mensagem copiada.'}
  catch(err){const pre=$('#preview');pre.closest('details').open=true;const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copySt').textContent='Texto selecionado: use “copiar” do seu aparelho.'}
 });
 
 renderChips();renderGrid();renderDays();renderSlots();toggleAddr();renderCart();tick();
-setInterval(tick,30000);
+setInterval(()=>{tick();syncDays()},30000);
 }
 </script>
 </body>

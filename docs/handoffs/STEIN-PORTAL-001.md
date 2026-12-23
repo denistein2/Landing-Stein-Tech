@@ -19,12 +19,12 @@ Confira o diff contra a revisão exata da base e, separadamente, o resultado com
 | Pedido | Implementação | Conferência |
 |---|---|---|
 | Portal e navegação | A capa leva a /produtos/erp-food-control#vitrine. Menu e rodapé incluem /consultoria. | Links, carregamento direto e menu móvel |
-| Experiência do ERP | Vitrine opcional em /demos/vitrine e pedido fictício de R$ 79,90 com sinal de R$ 39,95, identificado como fluxo em desenvolvimento | Inserção do iframe por clique, fechamento, recomeço, saldo e pedido completo em cinco datas simuladas |
+| Experiência do ERP | Vitrine opcional em /demos/vitrine e pedido fictício de R$ 79,90 com sinal de R$ 39,95, identificado como fluxo em desenvolvimento | Inserção do iframe por clique, fechamento, recomeço, saldo e pedido completo em cinco datas simuladas e prazo que vence com o pedido aberto |
 | Consultoria | Roteiro de 30 + 30 minutos e exemplo de retorno de uma cotação | Interesse consultoria na URL, formulário e adaptador de e-mail |
 | Conversa comercial | COMMERCIAL_WHATSAPP aceita DDD brasileiro ou número internacional com +. O contato pode ser preparado sem o serviço de entrega | Validar número com o responsável. Prévia com dados fictícios, sem mensagens reais |
 | Busca e respostas de IA | Texto de serviço e perguntas com respostas em HTML, canonical, JSON-LD e 11 URLs no sitemap | Conferir HTML da versão publicada e Search Console após autorização |
 
-A vitrine não tem data fixa: calcula os dias de retirada a partir de hoje. O conteúdo fica em src/demos/vitrine.html. Ao mudar o visual, refazer a imagem public/media/erp-food-control-vitrine.webp. O exemplo de balcão é uma simulação independente. O cadastro e o atendimento por convite permanecem fora deste projeto.
+A vitrine não tem data fixa: calcula os dias de retirada a partir de hoje. Ao enviar, ao copiar e a cada 30 segundos ela refaz a lista e pede outro dia se o prazo do escolhido terminou. O conteúdo fica em src/demos/vitrine.html. Ao mudar o visual, refazer a imagem public/media/erp-food-control-vitrine.webp. O exemplo de balcão é uma simulação independente. O cadastro e o atendimento por convite permanecem fora deste projeto.
 
 ## Validação e publicação futura
 
