@@ -59,13 +59,15 @@ test('vitrine abre somente a pedido, mantém saída externa e fecha sem sair do 
 for (const now of ['2026-12-23T23:00:00-03:00', '2027-01-02T10:00:00-03:00', '2027-01-07T11:59:00-03:00',
   '2027-01-07T12:01:00-03:00', '2028-02-27T09:00:00-03:00']) {
   test('vitrine aceita encomenda em ' + now, async ({ browser, baseURL }) => {
-    const context = await browser.newContext({ baseURL, timezoneId: 'America/Sao_Paulo', viewport: { width: 375, height: 812 } })
+    const context = await browser.newContext({ baseURL, timezoneId: 'America/Sao_Paulo', viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' })
     try {
       await context.route('https://wa.me/**', route => route.fulfill({ body: 'WhatsApp de teste' }))
       const page = await context.newPage()
       await page.clock.setFixedTime(new Date(now))
       await page.goto('/produtos/erp-food-control#vitrine')
       await page.getByRole('button', { name: 'Experimentar a vitrine' }).click()
+      // O Playwright não rola a página de fora para alcançar um painel fixo dentro da moldura.
+      await page.locator('#vitrine iframe').evaluate(frame => frame.scrollIntoView({ block: 'center', behavior: 'instant' }))
       const shop = page.frameLocator('#vitrine iframe')
       await expect(shop.locator('#cdLeft')).toHaveText(/^Faltam /)
       await shop.locator('[data-add="pudim"]').click()
@@ -85,6 +87,51 @@ for (const now of ['2026-12-23T23:00:00-03:00', '2027-01-02T10:00:00-03:00', '20
       const popup = page.waitForEvent('popup')
       await shop.locator('#sendWa').click()
       expect(new URL((await popup).url()).searchParams.get('text')).toContain('Pudim Tradicional')
+    } finally {
+      await context.close()
+    }
+  })
+}
+
+// 07/01/2027 é quinta-feira: o prazo do sábado, dia 9, vence às 12h com o pedido já preenchido.
+for (const action of ['enviar', 'copiar', 'esperar']) {
+  test('prazo que vence com o pedido aberto tira o dia ao ' + action, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, timezoneId: 'America/Sao_Paulo', viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' })
+    try {
+      await context.route('https://wa.me/**', route => route.fulfill({ body: 'WhatsApp de teste' }))
+      const page = await context.newPage()
+      if (action === 'esperar') await page.clock.install({ time: new Date('2027-01-07T11:59:00-03:00') })
+      else await page.clock.setFixedTime(new Date('2027-01-07T11:59:00-03:00'))
+      await page.goto('/demos/vitrine')
+      await page.locator('[data-add="pudim"]').click()
+      await page.locator('#cartBtn').click()
+      await page.locator('#toCheckout').click()
+      await page.locator('#fName').fill('Pessoa Teste')
+      await page.locator('#fPhone').fill('51999990000')
+      await page.locator('#fDate').selectOption('2027-01-09')
+      await page.locator('#fTime').selectOption({ index: 1 })
+      const time = await page.locator('#fTime').inputValue()
+
+      if (action === 'esperar') await page.clock.fastForward('02:00')
+      else {
+        await page.clock.setFixedTime(new Date('2027-01-07T12:01:00-03:00'))
+        await page.locator(action === 'enviar' ? '#sendWa' : '#copyMsg').click()
+      }
+      await expect(page.locator('#dayNote')).toHaveText('O prazo para 09/01 · sábado terminou. Escolha outro dia.')
+      await expect(page.locator('#fDate')).toHaveValue('')
+      await expect(page.locator('#fDate option[value="2027-01-09"]')).toHaveCount(0)
+      await expect(page.locator('#fTime')).toHaveValue(time)
+      await expect(page.locator('#fName')).toHaveValue('Pessoa Teste')
+      await expect(page.locator('#preview')).not.toContainText('09/01')
+      await expect(page.locator('#copySt')).toHaveText('')
+      await page.locator('#sendWa').click()
+      expect(context.pages()).toHaveLength(1)
+
+      await page.locator('#fDate').selectOption('2027-01-12')
+      await expect(page.locator('#dayNote')).toHaveText('')
+      const popup = page.waitForEvent('popup')
+      await page.locator('#sendWa').click()
+      expect(new URL((await popup).url()).searchParams.get('text')).toContain('12/01')
     } finally {
       await context.close()
     }
