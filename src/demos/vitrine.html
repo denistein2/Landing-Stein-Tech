@@ -226,7 +226,7 @@ footer{padding:22px max(5vw,16px) 100px;font-size:13px;color:var(--soft);text-al
 </div>
 
 <style>
-.in{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+.in{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;scroll-margin-top:130px}
 textarea.in{resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
 .opts{display:grid;gap:8px}
@@ -474,7 +474,7 @@ form.addEventListener('input',e=>{
  buildMsg();
 });
 form.addEventListener('change',e=>{if(e.target.name==='rec')toggleAddr();if(e.target.id==='fDate'){$('#dayNote').textContent='';renderSlots()}buildMsg()});
-$('#sendWa').addEventListener('click',e=>{if(!syncDays()||!cart.length||!form.checkValidity()){e.preventDefault();form.reportValidity();return}buildMsg()});
+$('#sendWa').addEventListener('click',e=>{if(!syncDays()){e.preventDefault();$('#fDate').focus();return}if(!cart.length||!form.checkValidity()){e.preventDefault();form.reportValidity();return}buildMsg()});
 $('#copyMsg').addEventListener('click',async()=>{
  if(!syncDays()){$('#fDate').focus();return}
  const m=buildMsg();
