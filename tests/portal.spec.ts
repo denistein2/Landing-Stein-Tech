@@ -119,6 +119,14 @@ for (const action of ['enviar', 'copiar', 'esperar']) {
       }
       await expect(page.locator('#dayNote')).toHaveText('O prazo para 09/01 · sábado terminou. Escolha outro dia.')
       await expect(page.locator('#fDate')).toHaveValue('')
+      if (action !== 'esperar') {
+        // O cabeçalho do painel é fixo e não pode cobrir o campo nem o aviso.
+        await expect.poll(() => page.evaluate(() => {
+          const top = (id: string) => document.querySelector(id)!.getBoundingClientRect().top
+          const head = document.querySelector('#checkout .p-head')!.getBoundingClientRect().bottom
+          return top('#fDate') >= head && top('#dayNote') > head && top('#dayNote') < innerHeight - 20
+        })).toBe(true)
+      }
       await expect(page.locator('#fDate option[value="2027-01-09"]')).toHaveCount(0)
       await expect(page.locator('#fTime')).toHaveValue(time)
       await expect(page.locator('#fName')).toHaveValue('Pessoa Teste')
