@@ -46,7 +46,8 @@ export default async function Page({ params }: Props) {
       <div className="actions"><Link className="card-link" href="/produtos">← Voltar aos produtos</Link></div>
     </section>
     {product.slug === 'erp-food-control' && <Questions items={[
-      ['Como descontar o sinal de uma encomenda?', 'Em uma venda de R$ 79,90 com R$ 39,95 de sinal, faltam R$ 39,95. A simulação mostra a conferência desse saldo antes da retirada.'],
+      ['O que o ERP já faz no balcão?', 'Registra a venda, movimenta o estoque do balcão, guarda o histórico e permite o estorno. Esse fluxo foi comprovado em ambiente controlado.'],
+      ['A encomenda com sinal já funciona no ERP?', 'Ainda não. Está em desenvolvimento. A simulação mostra a conta: em uma encomenda de R$ 79,90 com R$ 39,95 de sinal, faltam R$ 39,95 na retirada.'],
       ['O pedido da vitrine entra no caixa?', 'A vitrine é uma demonstração independente. Ela não registra vendas nem recebe pagamentos.'],
       ['Posso conhecer o sistema com a rotina da minha loja?', 'Sim. Conte como sua equipe organiza vendas, encomendas e estoque para combinar uma apresentação sob demanda.'],
     ]}/>}

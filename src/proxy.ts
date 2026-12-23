@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
     "font-src 'self'",
     "media-src 'self'",
     development ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
-    "frame-src https://stein-vitrine-natal.vercel.app", "frame-ancestors 'none'", "base-uri 'none'",
+    "frame-src 'self'", "frame-ancestors 'none'", "base-uri 'none'",
     "object-src 'none'", "form-action 'self'",
   ].join('; ')
   const headers = new Headers(request.headers)
@@ -23,4 +23,4 @@ export function proxy(request: NextRequest) {
   return response
 }
 
-export const config = { matcher: ['/((?!api/|_next/|media/|team/|favicon.ico|icon.svg|social.png|robots.txt|sitemap.xml).*)'] }
+export const config = { matcher: ['/((?!api/|demos/|_next/|media/|team/|favicon.ico|icon.svg|social.png|robots.txt|sitemap.xml).*)'] }
