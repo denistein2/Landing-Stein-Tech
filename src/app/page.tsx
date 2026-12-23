@@ -40,7 +40,7 @@ export default async function Home() {
         {demo && <Link className="hero-example" href="/produtos/erp-food-control#vitrine" data-event="cta_click" data-context="demo-vitrine">
           <div className="example-heading"><span>Demonstração</span>Pedidos pelo WhatsApp</div>
           <Image src={demo.image} alt={demo.alt} width={1440} height={900} sizes="(max-width: 960px) 90vw, 43vw" preload/>
-          <div className="example-footer"><strong>Abrir a vitrine no ERP</strong><ArrowUpRight aria-hidden size={19}/></div>
+          <div className="example-footer"><strong>Abrir a vitrine de demonstração</strong><ArrowUpRight aria-hidden size={19}/></div>
           <small>Confeitaria fictícia. Nenhum pedido é registrado.</small>
         </Link>}
       </div>

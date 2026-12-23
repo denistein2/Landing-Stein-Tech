@@ -11,17 +11,17 @@ export const products = [
   {
     slug: 'erp-food-control', name: 'ERP Food Control', category: 'Gestão para Alimentação',
     status: 'Sob demanda', icon: 'food', color: 'green',
-    summary: 'Sistema para docerias e confeitarias com venda no balcão, controle de estoque e conferência de caixa.',
-    intro: 'Acompanhe as vendas da sua doceria, confira o estoque do balcão e veja quanto falta receber na retirada de uma encomenda.',
+    summary: 'Sistema para docerias e confeitarias com venda no balcão, movimento do estoque e estorno de vendas.',
+    intro: 'Registre as vendas do balcão da sua doceria, consulte o histórico e acompanhe o que saiu do estoque.',
     points: [
       ['Venda no balcão', 'Registre os produtos vendidos e consulte o histórico do ponto de venda.'],
       ['Estoque', 'Confira a movimentação dos produtos que saíram do balcão.'],
-      ['Conferência de caixa', 'Compare os valores das vendas e dos estornos com o que foi recebido.'],
+      ['Estorno', 'Estorne uma venda pelo histórico quando o lançamento estiver errado.'],
     ],
     demo: {
-      url: 'https://stein-vitrine-natal.vercel.app/',
+      url: '/demos/vitrine',
       image: '/media/erp-food-control-vitrine.webp',
-      alt: 'Vitrine de Natal de uma confeitaria fictícia, com cardápio, contagem para encomendas e pedido pelo WhatsApp',
+      alt: 'Vitrine de uma confeitaria fictícia, com cardápio, prazo de encomenda e pedido pelo WhatsApp',
       caption: 'Demonstração: vitrine de pedidos de uma confeitaria fictícia. Nenhum pedido é registrado.',
     },
   },

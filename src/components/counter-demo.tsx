@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, RotateCcw, ReceiptText } from 'lucide-react'
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 const steps = [
   { title: 'Encomenda', action: 'Conferir preparo', note: 'A cliente reservou um pudim e pagou metade do valor.' },
-  { title: 'Produção', action: 'Ir para o caixa', note: 'A equipe confere a ficha técnica e separa o pudim para retirada.' },
+  { title: 'Produção', action: 'Ir para o caixa', note: 'A equipe confere o pedido e separa o pudim para retirada.' },
   { title: 'Caixa', action: 'Simular recebimento', note: 'O sinal já entrou. A loja só precisa cobrar o saldo.' },
   { title: 'Saldo quitado', action: 'Simular retirada', note: 'O saldo está zerado. Agora a equipe pode entregar o pedido.' },
   { title: 'Retirado', action: 'Recomeçar', note: 'Pedido entregue e conta encerrada. Nenhum pagamento foi realizado.' },
@@ -36,5 +36,6 @@ export function CounterDemo() {
         {last ? <RotateCcw size={16}/> : step === 3 ? <CheckCircle2 size={16}/> : <ArrowRight size={16}/>}
       </button>
     </div>
+    <p className="ticket-note">Encomenda com sinal está em desenvolvimento no ERP. Este exemplo não registra pagamentos.</p>
   </section>
 }
