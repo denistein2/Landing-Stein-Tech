@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Checa links internos (href="/...") contra as rotas de src/app e os arquivos de public/.
-// Sem dependencias. Sai com codigo 1 se achar link interno quebrado.
+// Sem dependencias. Sai com codigo 1 se achar link interno quebrado ou se nao achar nenhum link.
 // Uso: node scripts/check-internal-links.mjs [raiz]
-import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, lstatSync, existsSync } from 'node:fs';
 import { join, relative, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,7 +14,7 @@ function listar(dir, filtro) {
   if (!existsSync(dir)) return saida;
   for (const nome of readdirSync(dir)) {
     const cam = join(dir, nome);
-    if (statSync(cam).isDirectory()) saida.push(...listar(cam, filtro));
+    if (lstatSync(cam).isDirectory()) saida.push(...listar(cam, filtro));
     else if (filtro(cam)) saida.push(cam);
   }
   return saida;
@@ -61,5 +61,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const r = verificarLinks(raiz);
   console.log(`links internos: ${r.ok} ok, ${r.quebrados.length} quebrado(s), ${r.naoVerificados} com trecho dinamico (nao checado)`);
   for (const q of r.quebrados) console.log(`QUEBRADO ${q.arquivo}: ${q.link}`);
-  process.exit(r.quebrados.length ? 1 : 0);
+  if (r.ok === 0 && r.quebrados.length === 0) console.log('NENHUM link interno encontrado: a checagem nao provou nada.');
+  process.exit(r.quebrados.length || r.ok === 0 ? 1 : 0);
 }
