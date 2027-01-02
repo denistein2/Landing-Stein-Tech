@@ -1,10 +1,10 @@
 import { z } from 'zod'
-import { products } from './site'
+import { interests } from './site'
 
 import { campaignKeys, campaignPattern, maxCampaignLength } from './campaign'
 
 const campaignValue = z.string().trim().max(maxCampaignLength).regex(campaignPattern)
-const interests = ['outra', 'parceria', ...products.map(product => product.slug)] as const
+const interestSlugs = interests.map(item => item.slug)
 
 export const leadSchema = z.strictObject({
   name: z.string().trim().min(2).max(100),
@@ -12,7 +12,7 @@ export const leadSchema = z.strictObject({
   email: z.email().trim().toLowerCase().max(160),
   whatsapp: z.string().trim().max(24).refine(value => !value || (/^\+?[\d ().-]+$/.test(value) && /^\d{10,15}$/.test(value.replace(/\D/g, '')))),
   sector: z.string().trim().max(100),
-  interest: z.enum(interests),
+  interest: z.enum(interestSlugs),
   difficulty: z.string().trim().max(800),
   source: z.enum(['site', 'indicacao', 'busca', 'redes-sociais', 'outro']),
   campaign: z.partialRecord(z.enum(campaignKeys), campaignValue),
