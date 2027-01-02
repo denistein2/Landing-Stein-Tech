@@ -2,7 +2,7 @@
 
 | Produto | Status no site | Evidência e limite |
 |---|---|---|
-| ERP Food Control | Sob demanda | README do ERPFoodControl indica evidência controlada de venda, movimento do estoque de balcão e estorno. Módulos adicionais exigem evidência específica. |
+| ERP Food Control | Sob demanda | README do ERPFoodControl indica evidência controlada de venda, movimento do estoque de balcão e estorno. Módulos adicionais exigem evidência específica. Revisão de 22/12/2026: conferência de caixa e encomenda com sinal ficam fora do texto comercial até a prova operacional passar no repositório do ERP. A simulação do site informa que a encomenda com sinal está em desenvolvimento. |
 | Stein Service Desk | Sob demanda | README descreve chamado, triagem IRO, sessão simulada, AutoLog e revisão de qualidade, em laboratório. Oferta comercial depende de aprovação. |
 | Stein Agent Factory | Sob demanda | README e AGENTS de Stein-Software-House descrevem engenharia e governança de agentes. Circuito de referência sintético. |
 | Agent Content | Sob demanda | README registra propostas editoriais e skills. Disponibilidade comercial segue em avaliação. |

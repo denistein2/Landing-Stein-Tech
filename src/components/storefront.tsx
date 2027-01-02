@@ -21,7 +21,7 @@ export function Storefront({ demo }: { demo: { image: string; alt: string; url: 
     </div>
     <div className="shop-screen" id="shop-content">
       {open ? <iframe title="Vitrine de demonstração da confeitaria" src={demo.url}
-        referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/>
+        referrerPolicy="no-referrer" allow="clipboard-write" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/>
         : <Image alt={demo.alt} src={demo.image} width={1440} height={900} sizes="(max-width: 900px) 96vw, 55vw"/>}
     </div>
   </section>
