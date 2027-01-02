@@ -1,5 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { GET as vitrine } from '../src/app/demos/vitrine/route'
 import { commercialNumber } from '../src/lib/commercial'
 import { leadSchema } from '../src/lib/lead-schema'
 import { configuredDelivery } from '../src/lib/lead-delivery'
@@ -52,4 +54,13 @@ test('consultoria chega identificada ao adaptador de e-mail com recibo fictício
   })
   assert.ok(send)
   assert.equal(await send(parsed), true)
+})
+
+test('a CSP da vitrine autoriza o script como o navegador o lê, sem CR, em qualquer checkout', async () => {
+  const response = vitrine()
+  const html = await response.text()
+  assert.ok(!html.includes('\r'), 'o HTML servido não pode depender do fim de linha do checkout')
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)![1]
+  const hash = createHash('sha256').update(script).digest('base64')
+  assert.ok(response.headers.get('content-security-policy')!.includes(`'sha256-${hash}'`))
 })

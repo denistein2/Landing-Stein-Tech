@@ -6,7 +6,8 @@ import { join } from 'node:path'
 export const dynamic = 'force-static'
 
 export function GET() {
-  const template = readFileSync(join(process.cwd(), 'src/demos/vitrine.html'), 'utf8')
+  // O navegador troca CRLF por LF antes de conferir o hash da CSP; o hash tem de sair do mesmo texto.
+  const template = readFileSync(join(process.cwd(), 'src/demos/vitrine.html'), 'utf8').replace(/\r\n?/g, '\n')
   const font = readFileSync(join(process.cwd(),
     'node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2')).toString('base64')
   const html = template.replace('/* FONT */',
